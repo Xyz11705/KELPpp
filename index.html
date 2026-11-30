@@ -1,513 +1,183 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#076670">
 <title>Kelp</title>
+<meta name="theme-color" content="#076670">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kelp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
-:root{--bg:#f6f7f5;--card:#fff;--tx:#111;--mut:#555;--pri:#076670;--hd:#076670;--hdon:#076670;--ok:#2e8b3d;--no:#c0392b;--lv:#c77d0a;--lt:#7a4fb5;--bd:#d6d6d0;--okbg:#e3f3e5;--ease:cubic-bezier(.2,.7,.3,1);color-scheme:light}
-:root[data-theme="dark"]{--bg:#121412;--card:#1d201c;--tx:#f2f2ee;--mut:#aaa;--pri:#7fd1db;--hd:#2c4a4e;--hdon:#2c4a4e;--bd:#3a3d36;--okbg:#1d3a24;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:20px/1.35 Calibri,Carlito,"Segoe UI","Noto Sans Devanagari","Nirmala UI","Noto Sans Telugu",sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+:root{--bg:#fff;--card:#fff;--tx:#111;--mut:#555;--pri:#076670;--hd:#076670;--hdon:#076670;--ok:#2e8b3d;--no:#c0392b;--lv:#c77d0a;--lt:#7a4fb5;--bd:#d6d6d0;--okbg:#e3f3e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root[data-theme="dark"]{--bg:#121412;--card:#1d201c;--tx:#f2f2ee;--mut:#aaa;--pri:#c4c9d0;--hd:#3a3e44;--hdon:#3a3e44;--bd:#3a3d36;--okbg:#1d3a24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:20px/1.35 Calibri,Carlito,"Segoe UI","Noto Sans Devanagari","Nirmala UI","Noto Sans Telugu",sans-serif;padding-bottom:30px}
 button,input,select,textarea{font-family:inherit}
-button{cursor:pointer;touch-action:manipulation}
-header{position:sticky;top:0;background:var(--hd);color:#fff;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));z-index:5}
-.r1{display:flex;align-items:center;gap:6px}.br{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}.logo{width:40px;height:40px;flex:none;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.4)}.r1 h1{font-size:24px;margin:0}
-.hb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 11px;font-size:16px;font-weight:700;transition:background-color .2s,color .2s,transform .12s}.hb.on{background:#fff;color:var(--hdon)}
-.lg{display:flex;gap:4px}
-nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav .hb{flex:1 0 auto;white-space:nowrap;font-size:18px;padding:10px 12px}
-main{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start;max-width:1500px}
-main>h2,main>.adm,main>p,main>.full,main>.who,main>.strip,main>.dnav{grid-column:1/-1}main>.two{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;align-items:start}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--hd);color:#fff;padding:8px 12px;z-index:5}
+.r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.br{display:flex;align-items:center;gap:10px;margin-right:auto}.logo{width:42px;height:42px;flex:none;border-radius:13px;box-shadow:0 0 0 2px rgba(255,255,255,.4)}.r1 h1{font-size:26px;margin:0}
+.hb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:17px;font-weight:700}.hb.on{background:#fff;color:var(--hdon)}
+#me{font-size:18px;padding:9px 10px;border-radius:10px;border:0;background:#fff;color:#111;max-width:230px;font-weight:700}
+.lg{display:flex;gap:4px}nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto}nav .hb{flex:1 0 auto;white-space:nowrap;font-size:19px;padding:10px 12px}
+main{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+main>h2,main>.adm,main>p,main>.full{grid-column:1/-1}main>.two{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;align-items:start}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}h2{font-size:25px;margin:4px 0}h3{margin:0 0 8px;font-size:21px}
-.card p{margin:6px 0}
-.mut{color:var(--mut);font-size:17px}label{display:block;font-size:17px;font-weight:700;margin-top:2px}
-.inp{font-size:19px;padding:10px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);width:100%;margin:4px 0 10px;transition:border-color .15s}.inp:focus{outline:0;border-color:var(--pri)}
-.task{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--bd);border-radius:14px;margin:0 0 10px;transition:background-color .25s,border-color .25s}
-.task.d{background:var(--okbg);border-color:var(--ok)}.task span{flex:1;transition:color .25s}.task.d span{text-decoration:line-through;color:var(--mut)}.task small{font-size:13px;color:var(--mut);white-space:nowrap}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:700;color:#fff;background:var(--hd);transition:background-color .2s,transform .12s,opacity .2s}.btn:disabled{opacity:.45}.btn.wide{width:100%}.btn.red{background:var(--no)}.btn.grey{background:#777}.btn.sm{padding:9px 12px;font-size:17px}
-.task .btn{min-width:96px;max-width:46%;line-height:1.15}.task.d .btn{background:var(--ok)}.task.pop .btn{animation:pop .32s var(--ease)}
-button:active:not(:disabled){transform:scale(.96)}
-.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.st button{padding:14px 4px;font-size:18px;font-weight:700;border-radius:12px;border:3px solid var(--bd);background:var(--card);color:var(--tx);transition:background-color .2s,color .2s,border-color .2s,opacity .2s,transform .12s}
-.st.has button:not(.on){opacity:.35}.st button.on{color:#fff;border-color:transparent}
-.P{background:var(--ok)}.A{background:var(--no)}.L{background:var(--lv)}.T{background:var(--lt)}.st button.on.P{background:var(--ok)}.st button.on.A{background:var(--no)}.st button.on.L{background:var(--lv)}.st button.on.T{background:var(--lt)}
-:root[data-theme="dark"] .task:not(.d) .btn{background:#4b5058}
-.tr2{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}.tr2 .inp{margin:0}.tr2 span{font-size:16px}
+.mut{color:var(--mut);font-size:17px}.inp{font-size:19px;padding:10px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);width:100%;margin:4px 0 10px}
+.task{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--bd);border-radius:14px;margin:0 0 10px}
+.task.d{background:var(--okbg);border-color:var(--ok)}.task span{flex:1}.task.d span{text-decoration:line-through;color:var(--mut)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:700;color:#fff;background:var(--hd)}.task .btn{min-width:96px}.task.d .btn{background:var(--ok)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.st button{padding:14px 4px;font-size:18px;font-weight:700;border-radius:12px;border:3px solid var(--bd);background:var(--card);color:var(--tx)}
+.st.has button:not(.on){opacity:.3}.st button.on{color:#fff;border-color:transparent}
+.P{background:var(--ok)}.A{background:var(--no)}.L{background:var(--lv)}.T{background:var(--lt)}.st button.on.P,.cell.P{background:var(--ok)}.st button.on.A,.cell.A{background:var(--no)}.st button.on.L,.cell.L{background:var(--lv)}.st button.on.T,.cell.T{background:var(--lt)}:root[data-theme="dark"] .task:not(.d) .btn{background:#4b5058}.tr2{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}.tr2 .inp{margin:0}.st button.on{box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .badge{display:inline-block;color:#fff;border-radius:8px;padding:2px 10px;font-size:16px;font-weight:700}
-.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;width:100%;background:var(--ok);transform-origin:0 50%;transition:transform .4s var(--ease)}
-.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mh h3{margin:0;text-transform:capitalize}.mh button{width:46px;height:46px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:24px;transition:transform .12s}.mh button:disabled{opacity:.3}
+.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--ok)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mh h3{margin:0;text-transform:capitalize}.mh button{width:46px;height:46px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:24px}.mh button:disabled{opacity:.3}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wh{text-align:center;font-weight:700;color:var(--mut);font-size:14px}
-.cell{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:4px 1px;min-height:76px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:19px;line-height:1.1;overflow:hidden;transition:background-color .2s,border-color .2s,transform .12s}
+.cell{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:4px 1px;min-height:80px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:19px;line-height:1.1;overflow:hidden}
 .cell small{font-size:12px;opacity:.8}.cell em{font-style:normal;font-size:12px;font-weight:700;min-height:14px}
-.cell.P,.cell.A,.cell.L,.cell.T{color:#fff;border-color:transparent}.cell.O{background:var(--bd);border-color:transparent}.cell.sel{outline:3px solid var(--pri);outline-offset:1px}.cell:disabled{opacity:.3}.cell.blank{border:0;background:none;visibility:hidden}.cell.td b{text-decoration:underline}
-div.cell{cursor:default}
+.cell.P,.cell.A,.cell.L,.cell.T{color:#fff;border-color:transparent}.cell.sel{outline:3px solid var(--pri);outline-offset:1px}.cell:disabled{opacity:.3}.cell.blank{border:0;background:none;visibility:hidden}
 .cnt{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.cnt i{font-style:normal;color:#fff;border-radius:6px;padding:0 4px;font-size:12px;font-weight:700}
 .arow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--bd)}.arow:last-child{border:0}.arow b{min-width:100px}.arow .st{flex:1;margin:0;grid-template-columns:repeat(4,1fr);min-width:280px}.arow .st button{padding:10px 2px;font-size:15px}
 .adm{background:#fff3cd;color:#664d03;border-radius:10px;padding:8px 12px;font-size:17px}.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:center}td:first-child,th:first-child{text-align:left}
-.err{color:var(--no);font-weight:700;min-height:1em;margin:6px 0}.ok{color:var(--ok);font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.who{display:flex;align-items:center;gap:10px;justify-content:space-between}.who .av{width:38px;height:38px;border-radius:50%;background:var(--hd);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.who .nm{display:flex;align-items:center;gap:10px;min-width:0}.who .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.out{background:transparent;border:2px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:16px;font-weight:700;transition:transform .12s}
-.strip{display:flex;gap:10px;flex-wrap:wrap}.strip .card{flex:1 1 150px;padding:10px 14px}.strip b{font-size:26px;display:block}
-.dnav{display:flex;align-items:center;gap:8px}.dnav h2{flex:1;margin:0}.dnav button{width:46px;height:46px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:24px;flex:none;transition:transform .12s}.dnav button:disabled{opacity:.3}.dnav .tdb{width:auto;font-size:16px;padding:0 12px;font-weight:700}
-.chk{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.chk .btn{flex:1 1 220px;padding:16px;font-size:21px;background:var(--ok)}
-.trow{border:2px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:8px}.trow .top{display:flex;gap:6px;align-items:center}.trow .inp{margin:0}.trow .x{flex:none;width:42px;height:42px;border-radius:10px;border:0;background:var(--no);color:#fff;font-size:22px;font-weight:700}
-.days{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;align-items:center}.days button{width:36px;height:34px;border-radius:8px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;font-weight:700;padding:0;transition:background-color .15s,color .15s}.days button.on{background:var(--pri);border-color:var(--pri);color:#fff}:root[data-theme="dark"] .days button.on{color:#111}.days small{font-size:13px;color:var(--mut);margin-left:4px}
-.sec{border-top:2px dashed var(--bd);margin-top:14px;padding-top:10px}
-.pw{position:relative}.pw .inp{padding-right:84px}.pw button{position:absolute;right:6px;top:10px;border:0;background:transparent;color:var(--pri);font-weight:700;font-size:16px;padding:8px}
-/* login */
-body.out nav{display:none}
-.login{grid-column:1/-1;max-width:420px;width:100%;margin:6vh auto 0;padding:24px}
-.login .lhead{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;text-align:center}.login .lhead svg{width:72px;height:72px;border-radius:20px}.login h2{font-size:30px}
-.lgrow{display:flex;gap:6px;justify-content:center;margin-top:14px}.lgrow button{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:16px;font-weight:700}.lgrow button.on{background:var(--hd);border-color:var(--hd);color:#fff}
-.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--pri);margin:30vh auto 0;animation:sp .8s linear infinite;grid-column:1/-1}
-#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate3d(-50%,140%,0);background:#222;color:#fff;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:700;z-index:20;transition:transform .25s var(--ease),opacity .25s;opacity:0;max-width:92vw;text-align:center;pointer-events:none}
-#toast.show{transform:translate3d(-50%,0,0);opacity:1}#toast.bad{background:var(--no)}
-#pops{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:30;pointer-events:none}
-.pop{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;max-width:380px;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:6px solid var(--ok);border-radius:16px;padding:12px 12px 14px 14px;box-shadow:0 10px 28px rgba(0,0,0,.22);font-size:17px;line-height:1.3;opacity:0;transform:translate3d(0,-18px,0) scale(.96);transition:transform .38s var(--ease),opacity .28s ease;will-change:transform,opacity}
-.pop.in{opacity:1;transform:none}.pop.out{opacity:0;transform:translate3d(40px,0,0) scale(.98);transition-duration:.24s}
-.pop.T{border-left-color:var(--lt)}.pop .av{width:42px;height:42px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}.pop.T .av{background:var(--lt)}
-.pop.in .av{animation:pop .5s .15s var(--ease) both}.pop .pt{flex:1;min-width:0}.pop small{color:var(--mut);font-size:15px}.pop .badge{font-size:13px;padding:1px 8px;vertical-align:1px}
-.pop .px{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mut);font-size:22px}
-.pop .pl{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ok);transform-origin:0 50%;animation:pl 7s linear forwards}.pop.T .pl{background:var(--lt)}
-@keyframes pl{to{transform:scaleX(0)}}
-@media(min-width:900px){#pops{top:80px;right:20px;left:auto;width:380px}}
-/* motion: only opacity + transform, so it stays smooth on cheap phones */
-@keyframes up{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
-@keyframes sp{to{transform:rotate(360deg)}}
-.enter>*{animation:up .3s var(--ease) both}.enter>*:nth-child(2){animation-delay:.03s}.enter>*:nth-child(3){animation-delay:.06s}.enter>*:nth-child(4){animation-delay:.09s}.enter>*:nth-child(5){animation-delay:.12s}.enter>*:nth-child(n+6){animation-delay:.15s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
-@media(max-width:600px){body{font-size:18px}nav .hb{font-size:16px;padding:9px 10px}.r1 h1{font-size:20px}.hb{padding:7px 9px;font-size:15px}main{padding:10px;gap:10px}.task{padding:10px}.task .btn{min-width:84px;padding:10px}.cell{min-height:64px;font-size:17px}.cell small,.cell em{font-size:10px}.arow .st{grid-template-columns:1fr 1fr;min-width:100%}.logo{width:36px;height:36px}}
-.sb{display:none}
-@media(min-width:900px){header{padding:8px 18px}.r1{height:50px}nav{position:fixed;top:66px;left:0;bottom:0;width:230px;flex-direction:column;gap:6px;margin:0;padding:14px 12px;background:var(--card);border-right:2px solid var(--bd);overflow-y:auto;overflow-x:hidden;z-index:4}nav .hb{flex:none;text-align:left;background:transparent;color:var(--tx);font-size:20px;padding:14px 16px;border-radius:12px}nav .hb:hover{background:rgba(127,127,127,.15)}nav .hb.on{background:var(--hd);color:#fff}body:not(.out) main{margin-left:230px}main{padding:22px 28px;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}body:not(.out) #th,body:not(.out) #lg{display:none}.sb{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:14px;border-top:2px solid var(--bd)}.sbl{display:flex;gap:6px}.sbl .hb{flex:1;text-align:center;padding:10px 4px;font-size:16px}}
-</style></head><body class="out">
-<header><div class="r1"><div class="br"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Kelp"><defs><clipPath id="lc"><rect width="48" height="48" rx="13"/></clipPath><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb4c9"/><stop offset="1" stop-color="#0b4f63"/></linearGradient></defs><g clip-path="url(#lc)"><rect width="48" height="48" fill="url(#lw)"/><path d="M0 13q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/><g fill="none" stroke="#3cb35a" stroke-width="3.2" stroke-linecap="round"><path d="M13 49C7 38 19 32 13 20"/><path d="M25 49C19 38 31 30 25 17" stroke="#2f9a4d"/><path d="M36 49C30 40 41 35 35 25"/></g><g fill="#58cf74"><ellipse cx="9" cy="30" rx="3.4" ry="1.6" transform="rotate(-35 9 30)"/><ellipse cx="29" cy="26" rx="3.4" ry="1.6" transform="rotate(30 29 26)"/><ellipse cx="22" cy="35" rx="3.2" ry="1.5" transform="rotate(-30 22 35)"/><ellipse cx="39" cy="33" rx="3" ry="1.4" transform="rotate(25 39 33)"/></g></g></svg><h1 id="ttl">Kelp</h1></div><button class="hb" id="th" data-th="1"></button><span class="lg" id="lg"></span></div><nav id="nv"></nav></header>
-<main id="m"><div class="spin"></div></main>
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="pops" aria-live="assertive"></div>
-<script src="config.js" onerror="void 0"></script>
+.err{color:var(--no);font-weight:700}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+@media(max-width:600px){body{font-size:18px}nav .hb{font-size:16px;padding:9px 10px}.r1 h1{font-size:19px}.hb{padding:7px 9px;font-size:15px}#me{max-width:100%;flex:1 1 100%;order:5}main{padding:10px;gap:10px}.task{padding:10px}.task .btn{min-width:84px;padding:10px}.cell{min-height:68px;font-size:17px}.cell small,.cell em{font-size:10px}.arow .st{grid-template-columns:1fr 1fr;min-width:100%}}
+.sb{display:none}@media(min-width:900px){header{padding:8px 18px}.r1{height:50px;flex-wrap:nowrap}#me{max-width:320px}nav{position:fixed;top:66px;left:0;bottom:0;width:230px;flex-direction:column;gap:6px;margin:0;padding:14px 12px;background:var(--card);border-right:2px solid var(--bd);overflow-y:auto;overflow-x:hidden;z-index:4}nav .hb{flex:none;text-align:left;background:transparent;color:var(--tx);font-size:20px;padding:14px 16px;border-radius:12px}nav .hb:hover{background:rgba(127,127,127,.15)}nav .hb.on{background:var(--hd);color:#fff}main{margin-left:230px;padding:22px 28px;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}#th,#lg{display:none}.sb{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:14px;border-top:2px solid var(--bd)}.sbl{display:flex;flex-direction:column;gap:6px}}
+</style></head><body>
+<header><div class="r1"><div class="br"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Kelp"><defs><clipPath id="lc"><rect width="48" height="48" rx="13"/></clipPath><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb4c9"/><stop offset="1" stop-color="#0b4f63"/></linearGradient></defs><g clip-path="url(#lc)"><rect width="48" height="48" fill="url(#lw)"/><path d="M0 13q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/><g fill="none" stroke="#3cb35a" stroke-width="3.2" stroke-linecap="round"><path d="M13 49C7 38 19 32 13 20"/><path d="M25 49C19 38 31 30 25 17" stroke="#2f9a4d"/><path d="M36 49C30 40 41 35 35 25"/></g><g fill="#58cf74"><ellipse cx="9" cy="30" rx="3.4" ry="1.6" transform="rotate(-35 9 30)"/><ellipse cx="29" cy="26" rx="3.4" ry="1.6" transform="rotate(30 29 26)"/><ellipse cx="22" cy="35" rx="3.2" ry="1.5" transform="rotate(-30 22 35)"/><ellipse cx="39" cy="33" rx="3" ry="1.4" transform="rotate(25 39 33)"/></g></g></svg><h1 id="ttl"></h1></div><button class="hb" id="th"></button><span class="lg" id="lg"></span><select id="me" aria-label="user"></select></div><nav id="nv"></nav></header>
+<main id="m"></main>
+<script src="config.js"></script>
 <script>
-"use strict";
-/* ---------- seed data (used for demo mode; the same data is in supabase/schema.sql) ---------- */
-const SEED=[{"key":"babitha","off":[],"name":["Babitha","बबीता","బబిత"],"role":["Cook","रसोइया","వంటమనిషి"],"area":["Kitchen","रसोई","వంటగది"],"hours":"9:45 AM–2:00 PM; 6:00–8:30 PM","duties":["Prepare breakfast, lunch and dinner; clean kitchen and fridge","नाश्ता, दोपहर और रात का खाना बनाना; रसोई और फ्रिज साफ़ करना","అల్పాహారం, భోజనం, రాత్రి భోజనం వండడం; వంటగది, ఫ్రిజ్ శుభ్రం చేయడం"],"tasks":[{"id":"t1","t":["Prepare breakfast","नाश्ता बनाएँ","అల్పాహారం చేయండి"],"days":null},{"id":"t2","t":["Cut vegetables","सब्ज़ियाँ काटें","కూరగాయలు కోయండి"],"days":null},{"id":"t3","t":["Prepare lunch","दोपहर का खाना बनाएँ","మధ్యాహ్న భోజనం చేయండి"],"days":null},{"id":"t4","t":["Prepare dinner","रात का खाना बनाएँ","రాత్రి భోజనం చేయండి"],"days":null},{"id":"t5","t":["Clean kitchen area","रसोई साफ़ करें","వంటగది శుభ్రం చేయండి"],"days":null},{"id":"t6","t":["Clean stove","चूल्हा साफ़ करें","స్టవ్ శుభ్రం చేయండి"],"days":null},{"id":"t7","t":["Clean fridge","फ्रिज साफ़ करें","ఫ్రిజ్ శుభ్రం చేయండి"],"days":null},{"id":"t8","t":["Check vegetables for next cooking","अगली बार के लिए सब्ज़ियाँ देखें","తర్వాతి వంటకు కూరగాయలు చూడండి"],"days":null}],"active":true,"sort":1,"start_min":585},{"key":"lakshmi","off":[],"name":["Lakshmi","लक्ष्मी","లక్ష్మి"],"role":["Housekeeping / Laundry","सफ़ाई / कपड़े धोना","ఇంటి శుభ్రత / బట్టలు"],"area":["Ground, 1st and 2nd floors","भूतल, पहली और दूसरी मंज़िल","గ్రౌండ్, 1వ, 2వ అంతస్తులు"],"hours":"10:00 AM–6:00 PM","duties":["Assist in kitchen until 11:30 AM; wash, fold and arrange clothes","11:30 तक रसोई में मदद; कपड़े धोना, तह करना, रखना","11:30 వరకు వంటగదిలో సహాయం; బట్టలు ఉతకడం, మడవడం, సర్దడం"],"tasks":[{"id":"t1","t":["Assist in kitchen until 11:30 AM","11:30 तक रसोई में मदद करें","11:30 వరకు వంటగదిలో సహాయం చేయండి"],"days":null},{"id":"t2","t":["Wash clothes","कपड़े धोएँ","బట్టలు ఉతకండి"],"days":null},{"id":"t3","t":["Fold and arrange clothes in wardrobes","कपड़े तह करके अलमारी में रखें","బట్టలు మడిచి బీరువాలో పెట్టండి"],"days":null},{"id":"t4","t":["Manage laundry in/out","कपड़ों का आना-जाना संभालें","లాండ్రీ లోపలికి/బయటికి చూసుకోండి"],"days":null}],"active":true,"sort":2,"start_min":600},{"key":"sushma","off":[],"name":["Sushma","सुषमा","సుష్మ"],"role":["Housekeeping / Garden support","सफ़ाई / बगीचे में मदद","ఇంటి శుభ్రత / తోట సహాయం"],"area":["Ground floor; 3rd floor","भूतल; तीसरी मंज़िल","గ్రౌండ్ ఫ్లోర్; 3వ అంతస్తు"],"hours":"9:30 AM–4:00 PM","duties":["Sweeping, mopping, dusting; temple help; water plants","झाड़ू, पोछा, धूल; मंदिर में मदद; पौधों को पानी","ఊడ్చడం, తుడవడం, దుమ్ము దులపడం; గుడిలో సహాయం; మొక్కలకు నీరు"],"tasks":[{"id":"t1","t":["Sweeping – 3rd floor","झाड़ू – तीसरी मंज़िल","3వ అంతస్తు ఊడ్చండి"],"days":null},{"id":"t2","t":["Mopping and dusting – 3rd floor","पोछा और धूल – तीसरी मंज़िल","3వ అంతస్తు తుడిచి దుమ్ము దులపండి"],"days":null},{"id":"t3","t":["Morning temple help (ground floor)","सुबह मंदिर में मदद (भूतल)","ఉదయం గుడిలో సహాయం (గ్రౌండ్ ఫ్లోర్)"],"days":null},{"id":"t4","t":["Water the plants","पौधों को पानी दें","మొక్కలకు నీళ్లు పోయండి"],"days":null}],"active":true,"sort":3,"start_min":570},{"key":"usha","off":[],"name":["Usha","उषा","ఉష"],"role":["Housekeeping","सफ़ाई","ఇంటి శుభ్రత"],"area":["1st and 2nd floors","पहली और दूसरी मंज़िल","1వ, 2వ అంతస్తులు"],"hours":"10:00 AM–2:00 PM","duties":["Clean and mop floors; washrooms; balconies","फ़र्श की सफ़ाई और पोछा; बाथरूम; बालकनी","అంతస్తులు, బాత్రూమ్‌లు, బాల్కనీలు శుభ్రం చేయడం"],"tasks":[{"id":"t1","t":["Clean and mop 1st floor","पहली मंज़िल साफ़ करें और पोछा लगाएँ","1వ అంతస్తు శుభ్రం చేసి తుడవండి"],"days":null},{"id":"t2","t":["Clean and mop 2nd floor","दूसरी मंज़िल साफ़ करें और पोछा लगाएँ","2వ అంతస్తు శుభ్రం చేసి తుడవండి"],"days":null},{"id":"t3","t":["Clean washrooms","बाथरूम साफ़ करें","బాత్రూమ్‌లు శుభ్రం చేయండి"],"days":null},{"id":"t4","t":["Clean balcony – 1st floor","बालकनी साफ़ करें – पहली मंज़िल","బాల్కనీ శుభ్రం చేయండి – 1వ అంతస్తు"],"days":null},{"id":"t5","t":["Clean balcony – 2nd floor","बालकनी साफ़ करें – दूसरी मंज़िल","బాల్కనీ శుభ్రం చేయండి – 2వ అంతస్తు"],"days":null}],"active":true,"sort":4,"start_min":600},{"key":"seema","off":[],"name":["Seema","सीमा","సీమ"],"role":["Household supervisor","घर की सुपरवाइज़र","ఇంటి పర్యవేక్షకురాలు"],"area":["1st floor / household","पहली मंज़िल / घर","1వ అంతస్తు / ఇల్లు"],"hours":"6:30–7:30 AM; 11 AM–2 PM; 4:30–8:30 PM","duties":["Check 1st-floor work; clothes, sweeping, mopping; dog duties","पहली मंज़िल का काम जाँचना; कपड़े, झाड़ू-पोछा; कुत्ते की देखभाल","1వ అంతస్తు పని తనిఖీ; బట్టలు, ఊడ్చడం; కుక్క సంరక్షణ"],"tasks":[{"id":"t1","t":["Check completion of 1st-floor work","पहली मंज़िल का काम पूरा जाँचें","1వ అంతస్తు పని పూర్తయిందో చూడండి"],"days":null},{"id":"t2","t":["Make sure cleaning and mopping is done","सफ़ाई और पोछा हुआ है देखें","శుభ్రత, తుడవడం అయిందో చూడండి"],"days":null},{"id":"t3","t":["Dog duties","कुत्ते की देखभाल","కుక్క సంరక్షణ"],"days":null},{"id":"t4","t":["Fold and arrange clothes in wardrobes","कपड़े तह करके अलमारी में रखें","బట్టలు మడిచి బీరువాలో పెట్టండి"],"days":null}],"active":true,"sort":5,"start_min":390},{"key":"madhuri","off":[],"name":["Madhuri","माधुरी","మాధురి"],"role":["Household supervisor","घर की सुपरवाइज़र","ఇంటి పర్యవేక్షకురాలు"],"area":["2nd floor / household","दूसरी मंज़िल / घर","2వ అంతస్తు / ఇల్లు"],"hours":"6:00 AM–11:00 PM","duties":["Check work completion; attend to Varsha Madam's duties","काम पूरा जाँचना; वर्षा मैडम के काम देखना","పని తనిఖీ; వర్ష మేడమ్ పనులు చూడడం"],"tasks":[{"id":"t1","t":["Check completion of 2nd-floor work","दूसरी मंज़िल का काम पूरा जाँचें","2వ అంతస్తు పని పూర్తయిందో చూడండి"],"days":null},{"id":"t2","t":["Make sure cleaning and mopping is done","सफ़ाई और पोछा हुआ है देखें","శుభ్రత, తుడవడం అయిందో చూడండి"],"days":null},{"id":"t3","t":["Attend to Varsha Madam's duties","वर्षा मैडम के काम देखें","వర్ష మేడమ్ పనులు చూడండి"],"days":null},{"id":"t4","t":["Fold and arrange clothes in wardrobes","कपड़े तह करके अलमारी में रखें","బట్టలు మడిచి బీరువాలో పెట్టండి"],"days":null}],"active":true,"sort":6,"start_min":360},{"key":"pooja","off":[],"name":["Pooja","पूजा","పూజ"],"role":["Dishwashing","बर्तन धोना","గిన్నెలు కడగడం"],"area":["Kitchen","रसोई","వంటగది"],"hours":"12:00–2:00 PM; 6:00–7:00 PM","duties":["Wash and dry utensils","बर्तन धोना और सुखाना","గిన్నెలు కడగడం, ఆరబెట్టడం"],"tasks":[{"id":"t1","t":["Wash utensils","बर्तन धोएँ","గిన్నెలు కడగండి"],"days":null},{"id":"t2","t":["Dry utensils","बर्तन सुखाएँ","గిన్నెలు ఆరబెట్టండి"],"days":null}],"active":true,"sort":7,"start_min":720},{"key":"suguna","off":[],"name":["Suguna","सुगुना","సుగుణ"],"role":["Gardener","माली","తోటమాలి"],"area":["Garden","बगीचा","తోట"],"hours":"4:00–5:00 PM","duties":["Keep the garden clean every day","रोज़ बगीचा साफ़ रखना","ప్రతిరోజూ తోట శుభ్రంగా ఉంచడం"],"tasks":[{"id":"t1","t":["Make sure garden is cleaned","बगीचा साफ़ करें","తోట శుభ్రం చేయండి"],"days":null}],"active":true,"sort":8,"start_min":960},{"key":"naresh","off":[],"name":["Naresh","नरेश","నరేష్"],"role":["Driver / Maintenance","ड्राइवर / देखरेख","డ్రైవర్ / నిర్వహణ"],"area":["Cars / common areas","गाड़ियाँ / आम जगह","కార్లు / సాధారణ ప్రదేశాలు"],"hours":"10:30 AM–8:30 PM","duties":["Drive cars; clean cars; AC filters; water dispensers; garden check","गाड़ी चलाना; गाड़ी साफ़ करना; AC फ़िल्टर; पानी डिस्पेंसर; बगीचा जाँच","కార్లు నడపడం, శుభ్రం చేయడం; AC ఫిల్టర్లు; వాటర్ డిస్పెన్సర్లు; తోట తనిఖీ"],"tasks":[{"id":"t1","t":["Clean cars inside and outside","गाड़ियाँ अंदर-बाहर साफ़ करें","కారును లోపల, బయట శుభ్రం చేయండి"],"days":null},{"id":"t2","t":["Check cables and accessories (do not take cables)","केबल और सामान जाँचें (केबल न लें)","కేబుల్స్, వస్తువులు చూడండి (కేబుల్స్ తీసుకోవద్దు)"],"days":null},{"id":"t3","t":["Clean AC filters and fans","AC फ़िल्टर और पंखे साफ़ करें","AC ఫిల్టర్లు, ఫ్యాన్లు శుభ్రం చేయండి"],"days":[3]},{"id":"t4","t":["Check items going in/out of cars","गाड़ी में आने-जाने वाला सामान जाँचें","కారులో వచ్చే/వెళ్లే వస్తువులు చూడండి"],"days":null},{"id":"t5","t":["Check water dispensers","पानी के डिस्पेंसर जाँचें","వాటర్ డిస్పెన్సర్లు చూడండి"],"days":null},{"id":"t6","t":["Check garden and walking areas","बगीचा और चलने की जगह जाँचें","తోట, నడక ప్రదేశాలు చూడండి"],"days":null},{"id":"t7","t":["Vehicle ready and handover","गाड़ी तैयार रखें और सौंपें","కారు సిద్ధం చేసి అప్పగించండి"],"days":null},{"id":"t8","t":["Drive when needed","ज़रूरत पर गाड़ी चलाएँ","అవసరమైనప్పుడు డ్రైవ్ చేయండి"],"days":null}],"active":true,"sort":9,"start_min":630},{"key":"pratam","off":[],"name":["Pratam","प्रतम","ప్రతమ్"],"role":["Driver / Maintenance","ड्राइवर / देखरेख","డ్రైవర్ / నిర్వహణ"],"area":["Cars / common areas","गाड़ियाँ / आम जगह","కార్లు / సాధారణ ప్రదేశాలు"],"hours":"9:00 AM–7:00 PM","duties":["Drive cars; clean cars; AC filters; water dispensers; garden check","गाड़ी चलाना; गाड़ी साफ़ करना; AC फ़िल्टर; पानी डिस्पेंसर; बगीचा जाँच","కార్లు నడపడం, శుభ్రం చేయడం; AC ఫిల్టర్లు; వాటర్ డిస్పెన్సర్లు; తోట తనిఖీ"],"tasks":[{"id":"t1","t":["Clean cars inside and outside","गाड़ियाँ अंदर-बाहर साफ़ करें","కారును లోపల, బయట శుభ్రం చేయండి"],"days":null},{"id":"t2","t":["Check cables and accessories (do not take cables)","केबल और सामान जाँचें (केबल न लें)","కేబుల్స్, వస్తువులు చూడండి (కేబుల్స్ తీసుకోవద్దు)"],"days":null},{"id":"t3","t":["Clean AC filters and fans","AC फ़िल्टर और पंखे साफ़ करें","AC ఫిల్టర్లు, ఫ్యాన్లు శుభ్రం చేయండి"],"days":[3]},{"id":"t4","t":["Check items going in/out of cars","गाड़ी में आने-जाने वाला सामान जाँचें","కారులో వచ్చే/వెళ్లే వస్తువులు చూడండి"],"days":null},{"id":"t5","t":["Check water dispensers","पानी के डिस्पेंसर जाँचें","వాటర్ డిస్పెన్సర్లు చూడండి"],"days":null},{"id":"t6","t":["Check garden and walking areas","बगीचा और चलने की जगह जाँचें","తోట, నడక ప్రదేశాలు చూడండి"],"days":null},{"id":"t7","t":["Vehicle ready and handover","गाड़ी तैयार रखें और सौंपें","కారు సిద్ధం చేసి అప్పగించండి"],"days":null},{"id":"t8","t":["Drive when needed","ज़रूरत पर गाड़ी चलाएँ","అవసరమైనప్పుడు డ్రైవ్ చేయండి"],"days":null}],"active":true,"sort":10,"start_min":540},{"key":"radhe","off":[],"name":["Radhe","राधे","రాధే"],"role":["Driver / Maintenance","ड्राइवर / देखरेख","డ్రైవర్ / నిర్వహణ"],"area":["Cars / common areas","गाड़ियाँ / आम जगह","కార్లు / సాధారణ ప్రదేశాలు"],"hours":"10:30 AM–8:30 PM","duties":["Drive cars; clean cars; AC filters; water dispensers; garden check","गाड़ी चलाना; गाड़ी साफ़ करना; AC फ़िल्टर; पानी डिस्पेंसर; बगीचा जाँच","కార్లు నడపడం, శుభ్రం చేయడం; AC ఫిల్టర్లు; వాటర్ డిస్పెన్సర్లు; తోట తనిఖీ"],"tasks":[{"id":"t1","t":["Clean cars inside and outside","गाड़ियाँ अंदर-बाहर साफ़ करें","కారును లోపల, బయట శుభ్రం చేయండి"],"days":null},{"id":"t2","t":["Check cables and accessories (do not take cables)","केबल और सामान जाँचें (केबल न लें)","కేబుల్స్, వస్తువులు చూడండి (కేబుల్స్ తీసుకోవద్దు)"],"days":null},{"id":"t3","t":["Clean AC filters and fans","AC फ़िल्टर और पंखे साफ़ करें","AC ఫిల్టర్లు, ఫ్యాన్లు శుభ్రం చేయండి"],"days":[3]},{"id":"t4","t":["Check items going in/out of cars","गाड़ी में आने-जाने वाला सामान जाँचें","కారులో వచ్చే/వెళ్లే వస్తువులు చూడండి"],"days":null},{"id":"t5","t":["Check water dispensers","पानी के डिस्पेंसर जाँचें","వాటర్ డిస్పెన్సర్లు చూడండి"],"days":null},{"id":"t6","t":["Check garden and walking areas","बगीचा और चलने की जगह जाँचें","తోట, నడక ప్రదేశాలు చూడండి"],"days":null},{"id":"t7","t":["Vehicle ready and handover","गाड़ी तैयार रखें और सौंपें","కారు సిద్ధం చేసి అప్పగించండి"],"days":null},{"id":"t8","t":["Drive when needed","ज़रूरत पर गाड़ी चलाएँ","అవసరమైనప్పుడు డ్రైవ్ చేయండి"],"days":null}],"active":true,"sort":11,"start_min":630}];
-
-/* ---------- text in English | Hindi | Telugu ---------- */
-const U={app:"Kelp|Kelp|Kelp",tasks:"Tasks|काम|పనులు",att:"Attendance|हाज़िरी|హాజరు",extra:"Extra job|एक दिन का काम|ఒక రోజు పని",pp:"Staff|स्टाफ़|సిబ్బంది",cp:"Password|पासवर्ड|పాస్‌వర్డ్",
-today:"Today|आज|ఈ రోజు",done:"Done ✓|हो गया ✓|అయింది ✓",mark:"Mark done|हो गया|అయింది",
-P:"Present|हाज़िर|హాజరు",A:"Absent|गैरहाज़िर|గైర్హాజరు",L:"On Leave|छुट्टी|సెలవు",T:"Late|देर से|ఆలస్యం",cP:"Present|हाज़िर|హాజరు",cA:"Absent|गैर|లేరు",cL:"Leave|छुट्टी|సెలవు",cT:"Late|देर|ఆలస్యం",nm:"Not marked|दर्ज नहीं|నమోదు లేదు",
-user:"Username|यूज़रनेम|యూజర్‌నేమ్",pass:"Password|पासवर्ड|పాస్‌వర్డ్",login:"Log in|लॉग इन|లాగిన్",logout:"Log out|लॉग आउट|లాగ్ అవుట్",show:"Show|दिखाएँ|చూపించు",hide:"Hide|छुपाएँ|దాచు",
-lhelp:"Enter your password. Ask the house admin if you don't have one.|अपना पासवर्ड डालें। न हो तो घर के एडमिन से पूछें।|మీ పాస్‌వర్డ్ ఇవ్వండి. లేకపోతే ఇంటి అడ్మిన్‌ను అడగండి.",
-bad:"Wrong password|गलत पासवर्ड|తప్పు పాస్‌వర్డ్",noacc:"This login is not linked to anyone yet. Ask the admin.|यह लॉगिन अभी किसी से जुड़ा नहीं है। एडमिन से पूछें।|ఈ లాగిన్ ఇంకా ఎవరికీ లింక్ కాలేదు. అడ్మిన్‌ను అడగండి.",
-role:"Job|काम|పని",area:"Work area|काम की जगह|పని ప్రదేశం",time:"Working hours|काम का समय|పని సమయం",duty:"Main duties|मुख्य काम|ముఖ్య పనులు",
-all:"Everyone|सब लोग|అందరూ",of:"of|में से|లో",sum:"This month|इस महीने का सार|ఈ నెల సారాంశం",
-demo:"Demo mode: data is saved on this device only. Connect Supabase to share it between phones.|डेमो: डेटा सिर्फ़ इसी डिवाइस में सेव है।|డెమో: డేటా ఈ పరికరంలో మాత్రమే సేవ్ అవుతుంది.",
-cancel:"Cancel|रद्द करें|రద్దు",who:"For whom|किसके लिए|ఎవరికి",date:"Date|तारीख़|తేదీ",what:"What needs doing|कौन सा काम|ఏ పని",add:"Add job|काम जोड़ें|పని జోడించండి",rm:"Remove|हटाएँ|తొలగించు",
-up:"Upcoming one-day jobs|आने वाले एक दिन के काम|రాబోయే ఒక రోజు పనులు",nothing:"Nothing yet|अभी कुछ नहीं|ఇంకా ఏమీ లేవు",xt:"Extra|अतिरिक्त|అదనపు",pr:"Previous|पिछला|గత",nx:"Next|अगला|తదుపరి",
-dk:"Dark|डार्क|డార్క్",lt:"Light|लाइट|లైట్",sft:"Shift|शिफ़्ट|షిఫ్ట్",fr:"From|से|నుండి",to:"To|तक|వరకు",chs:"Choose staff|स्टाफ़ चुनें|సిబ్బందిని ఎంచుకోండి",
-terr:"Pick both From and To, and To must be later|से और तक दोनों चुनें, और तक का समय बाद का हो|నుండి మరియు వరకు రెండూ ఎంచుకోండి, వరకు సమయం తర్వాత ఉండాలి",
-ed:"Edit|बदलें|మార్చండి",sv:"Save|सेव करें|సేవ్",rmd:"Removed staff|हटाया गया स्टाफ़|తొలగించిన సిబ్బంది",rf:"Delete forever|हमेशा के लिए हटाएँ|శాశ్వతంగా తొలగించు",rs:"Bring back|वापस लाएँ|తిరిగి చేర్చండి",
-ee:"Edit staff|स्टाफ़ की जानकारी बदलें|సిబ్బంది వివరాలు మార్చండి",pn:"Name|नाम|పేరు",pj:"Daily jobs|रोज़ के काम|రోజువారీ పనులు",addp:"Add staff|स्टाफ़ जोड़ें|సిబ్బందిని జోడించండి",cur:"Current staff|मौजूदा स्टाफ़|ప్రస్తుత సిబ్బంది",
-rmc:"Tap again to confirm|पक्का करने के लिए फिर दबाएँ|నిర్ధారించడానికి మళ్లీ నొక్కండి",pnote:"Type in any language. Changed text shows the same in all three languages.|किसी भी भाषा में लिखें। बदला हुआ टेक्स्ट तीनों भाषाओं में वही दिखेगा।|ఏ భాషలోనైనా రాయండి. మార్చిన టెక్స్ట్ మూడు భాషల్లో అదే కనిపిస్తుంది.",
-cpo:"Change my password|मेरा पासवर्ड बदलें|నా పాస్‌వర్డ్ మార్చండి",npw:"New password|नया पासवर्ड|కొత్త పాస్‌వర్డ్",npw2:"Repeat new password|नया पासवर्ड दोबारा|కొత్త పాస్‌వర్డ్ మళ్లీ",
-short:"At least 6 characters|कम से कम 6 अक्षर|కనీసం 6 అక్షరాలు",nomatch:"Passwords do not match|पासवर्ड मेल नहीं खाते|పాస్‌వర్డ్‌లు సరిపోలలేదు",changed:"Password changed|पासवर्ड बदल गया|పాస్‌వర్డ్ మార్చబడింది",
-must:"You are using the default admin password. Please change it now.|आप डिफ़ॉल्ट एडमिन पासवर्ड इस्तेमाल कर रहे हैं। अभी बदलें।|మీరు డిఫాల్ట్ అడ్మిన్ పాస్‌వర్డ్ వాడుతున్నారు. ఇప్పుడే మార్చండి.",
-checkin:"I'm here – check in|मैं आ गया/गई – हाज़िरी लगाएँ|నేను వచ్చాను – హాజరు వేయండి",cin:"Checked in at|हाज़िरी लगी|హాజరు సమయం",notin:"Not checked in yet today|आज अभी हाज़िरी नहीं लगी|ఈ రోజు ఇంకా హాజరు వేయలేదు",
-team:"Team|टीम|టీమ్",mine:"My jobs|मेरे काम|నా పనులు",here:"Checked in|हाज़िर|హాజరైనవారు",tdone:"Jobs done|काम पूरे|పూర్తైన పనులు",
-notasks:"No jobs for this day|इस दिन कोई काम नहीं|ఈ రోజు పనులు లేవు",acc:"Login|लॉगिन|లాగిన్",access:"Access|अधिकार|అనుమతి",
-rstaff:"Staff – own jobs only|स्टाफ़ – सिर्फ़ अपना काम|సిబ్బంది – తమ పనులు మాత్రమే",rsup:"Supervisor – sees everyone, marks attendance|सुपरवाइज़र – सबको देखें, हाज़िरी लगाएँ|పర్యవేక్షకులు – అందరినీ చూసి హాజరు వేయగలరు",radmin:"Admin|एडमिन|అడ్మిన్",rsup2:"Supervisor|सुपरवाइज़र|పర్యవేక్షకులు",rstaff2:"Staff|स्टाफ़|సిబ్బంది",
-nolog:"No login yet|अभी लॉगिन नहीं|ఇంకా లాగిన్ లేదు",savelog:"Save login|लॉगिन सेव करें|లాగిన్ సేవ్",pwkeep:"Leave empty to keep the current password|मौजूदा पासवर्ड रखने के लिए खाली छोड़ें|ప్రస్తుత పాస్‌వర్డ్ ఉంచాలంటే ఖాళీగా వదలండి",
-uerr:"Username: 3–20 English letters or numbers, no spaces|यूज़रनेम: 3–20 अंग्रेज़ी अक्षर या अंक, बिना स्पेस|యూజర్‌నేమ్: 3–20 ఇంగ్లీష్ అక్షరాలు లేదా అంకెలు, ఖాళీ లేకుండా",
-utaken:"This username is already used|यह यूज़रनेम पहले से है|ఈ యూజర్‌నేమ్ ఇప్పటికే ఉంది",pwreq:"Set a password for the new login|नए लॉगिन के लिए पासवर्ड डालें|కొత్త లాగిన్‌కు పాస్‌వర్డ్ పెట్టండి",
-saved:"Saved ✓|सेव हो गया ✓|సేవ్ అయింది ✓",failed:"Could not save. Check internet and try again.|सेव नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।|సేవ్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
-offline:"No internet – changes will not save|इंटरनेट नहीं है – बदलाव सेव नहीं होंगे|ఇంటర్నెట్ లేదు – మార్పులు సేవ్ కావు",needfn:"Login changes work only after the app is on Netlify (see README).|लॉगिन बदलाव सिर्फ़ Netlify पर चलेंगे।|లాగిన్ మార్పులు Netlify లో మాత్రమే పనిచేస్తాయి.",
-admins:"Admin logins|एडमिन लॉगिन|అడ్మిన్ లాగిన్‌లు",addadm:"Add admin|एडमिन जोड़ें|అడ్మిన్ జోడించండి",you:"you|आप|మీరు",days:"Only on|सिर्फ़ इन दिनों|ఈ రోజుల్లో మాత్రమే",every:"every day|रोज़|ప్రతిరోజూ",addtask:"+ Add job|+ काम जोड़ें|+ పని జోడించండి",
-rmnote:"Removing also turns off their login. History is kept.|हटाने पर लॉगिन बंद होगा, पुराना रिकॉर्ड रहेगा।|తొలగిస్తే లాగిన్ ఆగిపోతుంది, పాత రికార్డు ఉంటుంది.",
-rfnote:"Delete forever also deletes their attendance and job history.|हमेशा के लिए हटाने से हाज़िरी और काम का रिकॉर्ड भी मिट जाएगा।|శాశ్వతంగా తొలగిస్తే హాజరు, పనుల రికార్డు కూడా పోతుంది.",
-inactive:"Your account is not active. Ask the admin.|आपका खाता चालू नहीं है। एडमिन से पूछें।|మీ ఖాతా యాక్టివ్‌గా లేదు. అడ్మిన్‌ను అడగండి.",pick:"Pick a day on the calendar|कैलेंडर में दिन चुनें|క్యాలెండర్‌లో రోజు ఎంచుకోండి",
-hello:"Hello|नमस्ते|నమస్తే",late15:"After shift start + 15 min it is marked Late.|शिफ़्ट शुरू होने के 15 मिनट बाद देर से मानी जाएगी।|షిఫ్ట్ మొదలైన 15 నిమిషాల తర్వాత ఆలస్యంగా నమోదు అవుతుంది.",
-ptaken:"Someone else already uses this password. Choose a different one.|यह पासवर्ड कोई और इस्तेमाल करता है। दूसरा चुनें।|ఈ పాస్‌వర్డ్ వేరొకరు వాడుతున్నారు. వేరేది ఎంచుకోండి.",locked:"Too many wrong tries. Please wait 15 minutes.|बहुत बार गलत। 15 मिनट रुकें।|చాలా సార్లు తప్పు. 15 నిమిషాలు ఆగండి.",haslog:"Has a password ✓|पासवर्ड है ✓|పాస్‌వర్డ్ ఉంది ✓",setpw:"Password for this person|इस व्यक्ति का पासवर्ड|ఈ వ్యక్తి పాస్‌వర్డ్",pwnote:"Everyone needs a different password, at least 6 characters. You can tell them their password.|हर व्यक्ति का पासवर्ड अलग हो, कम से कम 6 अक्षर।|ప్రతి ఒక్కరికీ వేరే పాస్‌వర్డ్, కనీసం 6 అక్షరాలు.",offlog:"Turn off login|लॉगिन बंद करें|లాగిన్ ఆపండి",aname:"Admin name|एडमिन का नाम|అడ్మిన్ పేరు",cin2:"checked in|ने हाज़िरी लगाई|హాజరు వేశారు",many:"{n} people checked in|{n} लोगों ने हाज़िरी लगाई|{n} మంది హాజరు వేశారు",alerts:"Check-in alerts|हाज़िरी अलर्ट|హాజరు అలర్ట్‌లు",alnote:"A pop-up appears here when someone checks in, while Kelp is open.|जब कोई हाज़िरी लगाए, तब यहाँ पॉप-अप आएगा (Kelp खुला हो)।|ఎవరైనా హాజరు వేసినప్పుడు ఇక్కడ పాప్-అప్ వస్తుంది (Kelp తెరిచి ఉండాలి).",snd:"Sound|आवाज़|శబ్దం",son:"On|चालू|ఆన్",soff:"Off|बंद|ఆఫ్",test:"Show a test alert|टेस्ट अलर्ट दिखाएँ|టెస్ట్ అలర్ట్ చూపించు",woff:"Weekly off|साप्ताहिक छुट्टी|వారపు సెలవు",nooff:"none|कोई नहीं|లేదు",O:"Weekly off|साप्ताहिक छुट्टी|వారపు సెలవు",cO:"Off|छुट्टी|సెలవు",by:"marked by|दर्ज किया|నమోదు చేసినవారు",self:"self|खुद|స్వయంగా",removed:"Removed|हटाया गया|తొలగించబడింది"};
-const LI={en:0,hi:1,te:2},LOC={en:"en-IN",hi:"hi-IN",te:"te-IN"},LANGS=[["en","EN","English"],["hi","हि","हिन्दी"],["te","తె","తెలుగు"]];
-const ST=["P","A","L","T"],GRACE=15,MINPW=6;
-
-/* ---------- small helpers ---------- */
-const $=s=>document.querySelector(s);
+const DEFAULT_PW="admin123";async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return"p:"+s}}
+const DK=["Clean cars inside and outside|गाड़ियाँ अंदर-बाहर साफ़ करें|కారును లోపల, బయట శుభ్రం చేయండి","Check cables and accessories (do not take cables)|केबल और सामान जाँचें (केबल न लें)|కేబుల్స్, వస్తువులు చూడండి (కేబుల్స్ తీసుకోవద్దు)","Clean AC filters and fans|AC फ़िल्टर और पंखे साफ़ करें|AC ఫిల్టర్లు, ఫ్యాన్లు శుభ్రం చేయండి#3","Check items going in/out of cars|गाड़ी में आने-जाने वाला सामान जाँचें|కారులో వచ్చే/వెళ్లే వస్తువులు చూడండి","Check water dispensers|पानी के डिस्पेंसर जाँचें|వాటర్ డిస్పెన్సర్లు చూడండి","Check garden and walking areas|बगीचा और चलने की जगह जाँचें|తోట, నడక ప్రదేశాలు చూడండి","Vehicle ready and handover|गाड़ी तैयार रखें और सौंपें|కారు సిద్ధం చేసి అప్పగించండి","Drive when needed|ज़रूरत पर गाड़ी चलाएँ|అవసరమైనప్పుడు డ్రైవ్ చేయండి"];
+const DD="Drive cars; clean cars; AC filters; water dispensers; garden check|गाड़ी चलाना; गाड़ी साफ़ करना; AC फ़िल्टर; पानी डिस्पेंसर; बगीचा जाँच|కార్లు నడపడం, శుభ్రం చేయడం; AC ఫిల్టర్లు; వాటర్ డిస్పెన్సర్లు; తోట తనిఖీ";
+const DA="Cars / common areas|गाड़ियाँ / आम जगह|కార్లు / సాధారణ ప్రదేశాలు",DR="Driver / Maintenance|ड्राइवर / देखरेख|డ్రైవర్ / నిర్వహణ";
+const RAW=[
+["Babitha|बबीता|బబిత","Cook|रसोइया|వంటమనిషి","Kitchen|रसोई|వంటగది","9:45 AM–2:00 PM; 6:00–8:30 PM","Prepare breakfast, lunch and dinner; clean kitchen and fridge|नाश्ता, दोपहर और रात का खाना बनाना; रसोई और फ्रिज साफ़ करना|అల్పాహారం, భోజనం, రాత్రి భోజనం వండడం; వంటగది, ఫ్రిజ్ శుభ్రం చేయడం",["Prepare breakfast|नाश्ता बनाएँ|అల్పాహారం చేయండి","Cut vegetables|सब्ज़ियाँ काटें|కూరగాయలు కోయండి","Prepare lunch|दोपहर का खाना बनाएँ|మధ్యాహ్న భోజనం చేయండి","Prepare dinner|रात का खाना बनाएँ|రాత్రి భోజనం చేయండి","Clean kitchen area|रसोई साफ़ करें|వంటగది శుభ్రం చేయండి","Clean stove|चूल्हा साफ़ करें|స్టవ్ శుభ్రం చేయండి","Clean fridge|फ्रिज साफ़ करें|ఫ్రిజ్ శుభ్రం చేయండి","Check vegetables for next cooking|अगली बार के लिए सब्ज़ियाँ देखें|తర్వాతి వంటకు కూరగాయలు చూడండి"]],
+["Lakshmi|लक्ष्मी|లక్ష్మి","Housekeeping / Laundry|सफ़ाई / कपड़े धोना|ఇంటి శుభ్రత / బట్టలు","Ground, 1st and 2nd floors|भूतल, पहली और दूसरी मंज़िल|గ్రౌండ్, 1వ, 2వ అంతస్తులు","10:00 AM–6:00 PM","Assist in kitchen until 11:30 AM; wash, fold and arrange clothes|11:30 तक रसोई में मदद; कपड़े धोना, तह करना, रखना|11:30 వరకు వంటగదిలో సహాయం; బట్టలు ఉతకడం, మడవడం, సర్దడం",["Assist in kitchen until 11:30 AM|11:30 तक रसोई में मदद करें|11:30 వరకు వంటగదిలో సహాయం చేయండి","Wash clothes|कपड़े धोएँ|బట్టలు ఉతకండి","Fold and arrange clothes in wardrobes|कपड़े तह करके अलमारी में रखें|బట్టలు మడిచి బీరువాలో పెట్టండి","Manage laundry in/out|कपड़ों का आना-जाना संभालें|లాండ్రీ లోపలికి/బయటికి చూసుకోండి"]],
+["Sushma|सुषमा|సుష్మ","Housekeeping / Garden support|सफ़ाई / बगीचे में मदद|ఇంటి శుభ్రత / తోట సహాయం","Ground floor; 3rd floor|भूतल; तीसरी मंज़िल|గ్రౌండ్ ఫ్లోర్; 3వ అంతస్తు","9:30 AM–4:00 PM","Sweeping, mopping, dusting; temple help; water plants|झाड़ू, पोछा, धूल; मंदिर में मदद; पौधों को पानी|ఊడ్చడం, తుడవడం, దుమ్ము దులపడం; గుడిలో సహాయం; మొక్కలకు నీరు",["Sweeping – 3rd floor|झाड़ू – तीसरी मंज़िल|3వ అంతస్తు ఊడ్చండి","Mopping and dusting – 3rd floor|पोछा और धूल – तीसरी मंज़िल|3వ అంతస్తు తుడిచి దుమ్ము దులపండి","Morning temple help (ground floor)|सुबह मंदिर में मदद (भूतल)|ఉదయం గుడిలో సహాయం (గ్రౌండ్ ఫ్లోర్)","Water the plants|पौधों को पानी दें|మొక్కలకు నీళ్లు పోయండి"]],
+["Usha|उषा|ఉష","Housekeeping|सफ़ाई|ఇంటి శుభ్రత","1st and 2nd floors|पहली और दूसरी मंज़िल|1వ, 2వ అంతస్తులు","10:00 AM–2:00 PM","Clean and mop floors; washrooms; balconies|फ़र्श की सफ़ाई और पोछा; बाथरूम; बालकनी|అంతస్తులు, బాత్రూమ్‌లు, బాల్కనీలు శుభ్రం చేయడం",["Clean and mop 1st floor|पहली मंज़िल साफ़ करें और पोछा लगाएँ|1వ అంతస్తు శుభ్రం చేసి తుడవండి","Clean and mop 2nd floor|दूसरी मंज़िल साफ़ करें और पोछा लगाएँ|2వ అంతస్తు శుభ్రం చేసి తుడవండి","Clean washrooms|बाथरूम साफ़ करें|బాత్రూమ్‌లు శుభ్రం చేయండి","Clean balcony – 1st floor|बालकनी साफ़ करें – पहली मंज़िल|బాల్కనీ శుభ్రం చేయండి – 1వ అంతస్తు","Clean balcony – 2nd floor|बालकनी साफ़ करें – दूसरी मंज़िल|బాల్కనీ శుభ్రం చేయండి – 2వ అంతస్తు"]],
+["Seema|सीमा|సీమ","Household supervisor|घर की सुपरवाइज़र|ఇంటి పర్యవేక్షకురాలు","1st floor / household|पहली मंज़िल / घर|1వ అంతస్తు / ఇల్లు","6:30–7:30 AM; 11 AM–2 PM; 4:30–8:30 PM","Check 1st-floor work; clothes, sweeping, mopping; dog duties|पहली मंज़िल का काम जाँचना; कपड़े, झाड़ू-पोछा; कुत्ते की देखभाल|1వ అంతస్తు పని తనిఖీ; బట్టలు, ఊడ్చడం; కుక్క సంరక్షణ",["Check completion of 1st-floor work|पहली मंज़िल का काम पूरा जाँचें|1వ అంతస్తు పని పూర్తయిందో చూడండి","Make sure cleaning and mopping is done|सफ़ाई और पोछा हुआ है देखें|శుభ్రత, తుడవడం అయిందో చూడండి","Dog duties|कुत्ते की देखभाल|కుక్క సంరక్షణ","Fold and arrange clothes in wardrobes|कपड़े तह करके अलमारी में रखें|బట్టలు మడిచి బీరువాలో పెట్టండి"]],
+["Madhuri|माधुरी|మాధురి","Household supervisor|घर की सुपरवाइज़र|ఇంటి పర్యవేక్షకురాలు","2nd floor / household|दूसरी मंज़िल / घर|2వ అంతస్తు / ఇల్లు","6:00 AM–11:00 PM","Check work completion; attend to Varsha Madam's duties|काम पूरा जाँचना; वर्षा मैडम के काम देखना|పని తనిఖీ; వర్ష మేడమ్ పనులు చూడడం",["Check completion of 1st-floor work|पहली मंज़िल का काम पूरा जाँचें|1వ అంతస్తు పని పూర్తయిందో చూడండి","Make sure cleaning and mopping is done|सफ़ाई और पोछा हुआ है देखें|శుభ్రత, తుడవడం అయిందో చూడండి","Attend to Varsha Madam's duties|वर्षा मैडम के काम देखें|వర్ష మేడమ్ పనులు చూడండి","Fold and arrange clothes in wardrobes|कपड़े तह करके अलमारी में रखें|బట్టలు మడిచి బీరువాలో పెట్టండి"]],
+["Pooja|पूजा|పూజ","Dishwashing|बर्तन धोना|గిన్నెలు కడగడం","Kitchen|रसोई|వంటగది","12:00–2:00 PM; 6:00–7:00 PM","Wash and dry utensils|बर्तन धोना और सुखाना|గిన్నెలు కడగడం, ఆరబెట్టడం",["Wash utensils|बर्तन धोएँ|గిన్నెలు కడగండి","Dry utensils|बर्तन सुखाएँ|గిన్నెలు ఆరబెట్టండి"]],
+["Suguna|सुगुना|సుగుణ","Gardener|माली|తోటమాలి","Garden|बगीचा|తోట","4:00–5:00 PM","Keep the garden clean every day|रोज़ बगीचा साफ़ रखना|ప్రతిరోజూ తోట శుభ్రంగా ఉంచడం",["Make sure garden is cleaned|बगीचा साफ़ करें|తోట శుభ్రం చేయండి"]],
+["Naresh|नरेश|నరేష్",DR,DA,"10:30 AM–8:30 PM",DD,DK],["Pratam|प्रतम|ప్రతమ్",DR,DA,"9:00 AM–7:00 PM",DD,DK],["Radhe|राधे|రాధే",DR,DA,"10:30 AM–8:30 PM",DD,DK]];
+const BASE=RAW.map(a=>({nm:a[0].split("|"),n:a[0].split("|")[0],r:a[1].split("|"),a:a[2].split("|"),t:a[3],d:a[4].split("|"),k:a[5].map(x=>{let days=null;if(x.includes("#")){const p=x.split("#");x=p[0];days=[+p[1]]}return{t:x.split("|"),days}})}));
+let S=BASE.slice();
+const U={app:"Kelp|Kelp|Kelp",tasks:"My Tasks|मेरे काम|నా పనులు",att:"Attendance|हाज़िरी|హాజరు",extra:"Extra job|एक दिन का काम|ఒక రోజు పని",choose:"Choose your name|अपना नाम चुनें|మీ పేరు ఎంచుకోండి",adminopt:"Admin|एडमिन|అడ్మిన్",today:"Today|आज|ఈ రోజు",done:"Done ✓|हो गया ✓|అయింది ✓",mark:"Mark done|हो गया दबाएँ|అయింది నొక్కండి",P:"Present|हाज़िर|హాజరు",A:"Absent|गैरहाज़िर|గైర్హాజరు",L:"On Leave|छुट्टी|సెలవు",T:"Late|देर से|ఆలస్యం",cP:"Present|हाज़िर|హాజరు",cA:"Absent|गैर|లేరు",cL:"Leave|छुट्टी|సెలవు",cT:"Late|देर|ఆలస్యం",none:"Not marked|दर्ज नहीं|నమోదు లేదు",pw:"Admin password|एडमिन पासवर्ड|అడ్మిన్ పాస్‌వర్డ్",login:"Login|लॉगिन|లాగిన్",bad:"Wrong password|गलत पासवर्ड|తప్పు పాస్‌వర్డ్",role:"Job|काम|పని",area:"Work area|काम की जगह|పని ప్రదేశం",time:"Working hours|काम का समय|పని సమయం",duty:"Main duties|मुख्य काम|ముఖ్య పనులు",adm:"Admin mode: you can see and edit everyone|एडमिन: आप सबका डेटा देख और बदल सकते हैं|అడ్మిన్: అందరి వివరాలు చూడవచ్చు, మార్చవచ్చు",all:"Everyone|सब लोग|అందరూ",of:"of|में से|లో",sum:"This month|इस महीने का सार|ఈ నెల సారాంశం",sh:"Not shared yet: saved on this phone only|अभी साझा नहीं: सिर्फ़ इसी फ़ोन में सेव|ఇంకా షేర్ కాలేదు: ఈ ఫోన్‌లో మాత్రమే సేవ్",cancel:"Cancel|रद्द करें|రద్దు",pick:"Please choose your name at the top first|पहले ऊपर अपना नाम चुनें|ముందు పైన మీ పేరు ఎంచుకోండి",who:"For whom|किसके लिए|ఎవరికి",date:"Date|तारीख़|తేదీ",what:"What needs doing|कौन सा काम|ఏ పని",add:"Add job|काम जोड़ें|పని జోడించండి",rm:"Remove|हटाएँ|తొలగించు",up:"Upcoming one-day jobs|आने वाले एक दिन के काम|రాబోయే ఒక రోజు పనులు",nothing:"Nothing yet|अभी कुछ नहीं|ఇంకా ఏమీ లేవు",xt:"Extra|अतिरिक्त|అదనపు",pr:"Previous month|पिछला महीना|గత నెల",nx:"Next month|अगला महीना|వచ్చే నెల",dk:"Dark|डार्क|డార్క్",pp:"Staff|स्टाफ़|సిబ్బంది",sft:"Shift|शिफ़्ट|షిఫ్ట్",fr:"From|से|నుండి",to:"To|तक|వరకు",chs:"Choose staff|स्टाफ़ चुनें|సిబ్బందిని ఎంచుకోండి",terr:"Pick both From and To, and To must be later|से और तक दोनों चुनें, और तक का समय बाद का हो|నుండి మరియు వరకు రెండూ ఎంచుకోండి, వరకు సమయం తర్వాత ఉండాలి",ed:"Edit|बदलें|మార్చండి",sv:"Save|सेव करें|సేవ్",rmd:"Removed staff|हटाया गया स्टाफ़|తొలగించిన సిబ్బంది",rf:"Remove forever|हमेशा के लिए हटाएँ|శాశ్వతంగా తొలగించు",rs:"Bring back|वापस लाएँ|తిరిగి చేర్చండి",ee:"Edit staff|स्टाफ़ की जानकारी बदलें|సిబ్బంది వివరాలు మార్చండి",pn:"Name|नाम|పేరు",pj:"Daily job list (one job per line)|रोज़ के कामों की सूची (हर लाइन में एक काम)|రోజువారీ పనుల జాబితా (ప్రతి లైన్‌కు ఒక పని)",addp:"Add staff|स्टाफ़ जोड़ें|సిబ్బందిని జోడించండి",cur:"Current staff|मौजूदा स्टाफ़|ప్రస్తుత సిబ్బంది",rmc:"Tap again to confirm|पक्का करने के लिए फिर दबाएँ|నిర్ధారించడానికి మళ్లీ నొక్కండి",pnote:"Type in any language; it shows the same in all three languages.|किसी भी भाषा में लिखें; तीनों भाषाओं में वही दिखेगा।|ఏ భాషలోనైనా రాయండి; మూడు భాషల్లో అదే కనిపిస్తుంది.",lt:"Light|लाइट|లైట్",cp:"Change password|पासवर्ड बदलें|పాస్‌వర్డ్ మార్చండి",npw:"New password|नया पासवर्ड|కొత్త పాస్‌వర్డ్",npw2:"Repeat new password|नया पासवर्ड दोबारा|కొత్త పాస్‌వర్డ్ మళ్లీ",short:"At least 4 characters|कम से कम 4 अक्षर|కనీసం 4 అక్షరాలు",nomatch:"Passwords do not match|पासवर्ड मेल नहीं खाते|పాస్‌వర్డ్‌లు సరిపోలలేదు",cpnote:"After you change it, every admin is logged out and must login with the new password.|बदलने के बाद सभी एडमिन लॉगआउट हो जाएँगे और नए पासवर्ड से लॉगिन करना होगा।|మార్చిన తర్వాత అందరు అడ్మిన్‌లు లాగ్ అవుట్ అవుతారు, కొత్త పాస్‌వర్డ్‌తో మళ్లీ లాగిన్ కావాలి.",changed:"Password changed. Please login again.|पासवर्ड बदल गया। दोबारा लॉगिन करें।|పాస్‌వర్డ్ మార్చబడింది. మళ్లీ లాగిన్ అవ్వండి."};
+const LI={en:0,hi:1,te:2},LOC={en:"en-IN",hi:"hi-IN",te:"te-IN"};
 function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function ymd(d){const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())}
-function addDays(s,n){const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return ymd(d)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const today=()=>ymd(new Date());
-let lang=lsg("lang")||"en",theme=lsg("theme")||"light";if(!LI.hasOwnProperty(lang))lang="en";
-const tr=k=>{const a=(U[k]||k).split("|");return a[LI[lang]]||a[0]},pick=a=>Array.isArray(a)?(a[LI[lang]]||a[0]||""):String(a||"");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const TODAY=ymd(new Date()),$=s=>document.querySelector(s);
+let lang=lsg("lang")||"en",theme=lsg("theme")||"light",tab="tasks",user=lsg("user")||"",admin=false,login=false,sel=TODAY,tg="all",cm={y:new Date().getFullYear(),m:new Date().getMonth()},att={},dn={},ex={},db=null,cfg={h:null,epoch:0},myEp=0,notice="",people={},rmc="",ed="",skipKeep=false;
+const tr=k=>{const a=U[k].split("|");return a[LI[lang]]||a[0]},pick=a=>a[LI[lang]]||a[0],find=n=>S.find(s=>s.n==n);
 const dl=(d,o)=>new Date(d+"T12:00:00").toLocaleDateString(LOC[lang],o);
-const tm=iso=>{try{return new Date(iso).toLocaleTimeString(LOC[lang],{hour:"numeric",minute:"2-digit"})}catch(e){return""}};
-const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("kelp:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=2166136261;for(const c of "kelp:"+s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return"f"+(h>>>0).toString(16)}}
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
-/* ---------- shift time helpers ---------- */
-const fmt=m=>{const h=Math.floor(m/60),mi=m%60;return(h%12||12)+":"+String(mi).padStart(2,"0")+" "+(h>=12?"PM":"AM")};
-function parseT(t){const out=[],mm=(m,ap)=>(+m[1]%12+(ap=="PM"?12:0))*60+(+m[2]||0);String(t||"").split(";").forEach(seg=>{const ms=[...seg.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/gi)];if(ms.length<2)return;const a=ms[0],b=ms[1],apb=(b[3]||a[3]||"AM").toUpperCase();let apa=(a[3]||apb).toUpperCase();const e=mm(b,apb);let st=mm(a,apa);if(!a[3]&&st>e)st=mm(a,apa=="PM"?"AM":"PM");if(st<e)out.push([st,e])});return out}
-const fmtT=a=>a.map(x=>fmt(x[0])+"–"+fmt(x[1])).join("; ");
-const startMin=t=>{const p=parseT(t);return p.length?Math.min(...p.map(x=>x[0])):null};
-
-/* =====================================================================
-   BACKENDS — same interface for Demo (this device) and Supabase (shared)
-   ===================================================================== */
-const CFG=window.KELP_CONFIG||{};
-const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseKey&&!/YOUR-/.test(CFG.supabaseUrl+CFG.supabaseKey));
-
-function DemoBackend(){
- const K="kelp_demo_v3";let D=null,cb=null;
- const ss={get(){try{return sessionStorage.getItem(K+"_s")}catch(e){return null}},set(v){try{v?sessionStorage.setItem(K+"_s",v):sessionStorage.removeItem(K+"_s")}catch(e){}}};
- const fresh=()=>({staff:JSON.parse(JSON.stringify(SEED)),att:{},done:{},ex:{},acc:[{id:"u_admin",label:"Admin",role:"admin",staff_key:null,h:null}]});
- const load=()=>{try{D=JSON.parse(lsg(K)||"null")}catch(e){D=null}if(!D||!Array.isArray(D.staff))D=fresh()};
- const save=()=>lss(K,JSON.stringify(D));
- const ping=t=>{save();cb&&setTimeout(()=>cb(t),0)};
- const prof=a=>a&&{uid:a.id,label:a.label,role:a.role,staff_key:a.staff_key,must:a.h==null};
- const cur=()=>D.acc.find(x=>x.id==ss.get());
- async function matches(p){const h=await sha(p);return D.acc.find(a=>a.h==null?p==="admin123":a.h===h)}
- async function setPw(a,p){if(!p||p.length<MINPW)throw new Error("short");const o=await matches(p);if(o&&o!==a)throw new Error("password_taken");a.h=await sha(p)}
- load();
- return{
-  live:false,
-  async restore(){load();const a=cur();return a?prof(a):null},
-  async signIn(p){load();const a=await matches(p);if(!a)throw new Error("bad");ss.set(a.id);return prof(a)},
-  async signOut(){ss.set(null)},
-  async staff(){load();return JSON.parse(JSON.stringify(D.staff))},
-  async att(from,to){load();return Object.values(D.att).filter(x=>x.day>=from&&x.day<=to)},
-  async done(days){load();return Object.values(D.done).filter(x=>days.includes(x.day))},
-  async extras(from){load();return Object.values(D.ex).filter(x=>x.day>=from)},
-  async accounts(){load();return D.acc.map(a=>({id:a.id,label:a.label,role:a.role,staff_key:a.staff_key}))},
-  async setAtt(day,key,status){load();const k=day+"|"+key;if(status)D.att[k]={day,staff_key:key,status,at:new Date().toISOString(),by:ss.get()};else delete D.att[k];ping("attendance")},
-  async checkIn(){load();const a=cur(),s=a&&D.staff.find(x=>x.key==a.staff_key&&x.active);if(!s)throw new Error("inactive");const d=today(),k=d+"|"+s.key;if(!D.att[k])D.att[k]={day:d,staff_key:s.key,status:s.start_min!=null&&nowMin()>s.start_min+GRACE?"T":"P",at:new Date().toISOString(),by:a.id};ping("attendance");return D.att[k].status},
-  async setDone(day,key,tid,v){load();const k=day+"|"+key+"|"+tid;if(v)D.done[k]={day,staff_key:key,task_id:tid,at:new Date().toISOString(),by:ss.get()};else delete D.done[k];ping("task_done")},
-  async addExtra(day,key,text){load();const id=uid();D.ex[id]={id,day,staff_key:key,text};ping("extra_jobs")},
-  async delExtra(id){load();delete D.ex[id];ping("extra_jobs")},
-  async saveStaff(row){load();const i=D.staff.findIndex(x=>x.key==row.key);if(i>=0)D.staff[i]=row;else D.staff.push(row);ping("staff")},
-  async deleteStaff(key){load();D.staff=D.staff.filter(x=>x.key!=key);for(const m of [D.att,D.done])for(const k in m)if(m[k].staff_key==key)delete m[k];for(const k in D.ex)if(D.ex[k].staff_key==key)delete D.ex[k];ping("staff")},
-  async account(o){load();
-   if(o.op=="change_own"){const a=cur();await setPw(a,o.password);ping("profiles");return}
-   if(o.op=="delete"){const a=D.acc.find(x=>o.id?x.id==o.id:x.staff_key==o.staff_key);if(!a)return;if(a.id==ss.get())throw new Error("self");D.acc=D.acc.filter(x=>x!==a);ping("profiles");return}
-   let a=o.id?D.acc.find(x=>x.id==o.id):o.staff_key?D.acc.find(x=>x.staff_key==o.staff_key):null;
-   if(a&&a.id==ss.get()&&o.role!="admin")throw new Error("self");
-   if(!a){if(!o.password)throw new Error("password_required");const n={id:"u_"+uid(),staff_key:o.staff_key||null,h:"x"};await setPw(n,o.password);a=n;D.acc.push(a)}
-   else if(o.password)await setPw(a,o.password);
-   a.role=o.role;a.label=o.label||a.label||"";ping("profiles")},
-  async changePw(p){return this.account({op:"change_own",password:p})},
-  onChange(f){cb=f;addEventListener("storage",e=>{if(e.key==K){load();f("all")}})}
- }
-}
-
-function SupaBackend(){
- let sb=null,me=null,cb=null;
- const T=x=>{if(x.error)throw x.error;return x.data};
- async function profile(user){const r=await sb.from("profiles").select("id,label,role,staff_key").eq("id",user.id).maybeSingle();if(r.error)throw r.error;if(!r.data)return null;const p=r.data;return{uid:p.id,label:p.label,role:p.role,staff_key:p.staff_key}}
- async function fn(name,body,auth){const h={"Content-Type":"application/json"};if(auth){const {data}=await sb.auth.getSession();h.Authorization="Bearer "+(data.session&&data.session.access_token)}let res;try{res=await fetch("/.netlify/functions/"+name,{method:"POST",headers:h,body:JSON.stringify(body)})}catch(e){throw new Error("net")}if(res.status==404)throw new Error("needfn");let j={};try{j=await res.json()}catch(e){}if(!res.ok)throw new Error(j.error||"failed");return j}
- const rowIn=r=>Object.assign({off:[]},r.data||{},{key:r.key,active:r.active,sort:r.sort,start_min:r.start_min});
- return{
-  live:true,
-  async init(){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";s.onload=res;s.onerror=()=>rej(new Error("lib"));document.head.appendChild(s)});
-   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
-   sb.auth.onAuthStateChange(ev=>{if(ev=="SIGNED_OUT"&&me){me=null;cb&&cb("signout")}})},
-  async restore(){const {data}=await sb.auth.getSession();if(!data.session)return null;me=await profile(data.session.user);if(!me)await sb.auth.signOut();return me},
-  async signIn(p){const j=await fn("login",{password:p});const r=await sb.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(r.error||!r.data.user)throw new Error("bad");me=await profile(r.data.user);if(!me){await sb.auth.signOut();throw new Error("noacc")}return me},
-  async signOut(){const m=me;me=null;try{await sb.auth.signOut()}catch(e){}return m},
-  me(){return me},
-  async staff(){return T(await sb.from("staff").select("*").order("sort").order("key")).map(rowIn)},
-  async att(from,to){return T(await sb.from("attendance").select("day,staff_key,status,at,by").gte("day",from).lte("day",to).range(0,1999))},
-  async done(days){return T(await sb.from("task_done").select("day,staff_key,task_id,at,by").in("day",days).range(0,1999))},
-  async extras(from){return T(await sb.from("extra_jobs").select("id,day,staff_key,text").gte("day",from).order("day").range(0,999))},
-  async accounts(){return T(await sb.from("profiles").select("id,label,role,staff_key"))},
-  async setAtt(day,key,status){if(status)T(await sb.from("attendance").upsert({day,staff_key:key,status,at:new Date().toISOString(),by:me.uid},{onConflict:"day,staff_key"}));else T(await sb.from("attendance").delete().match({day,staff_key:key}))},
-  async checkIn(){return T(await sb.rpc("kelp_check_in"))},
-  async setDone(day,key,tid,v){if(v)T(await sb.from("task_done").upsert({day,staff_key:key,task_id:tid,at:new Date().toISOString(),by:me.uid},{onConflict:"day,staff_key,task_id"}));else T(await sb.from("task_done").delete().match({day,staff_key:key,task_id:tid}))},
-  async addExtra(day,key,text){T(await sb.from("extra_jobs").insert({day,staff_key:key,text}))},
-  async delExtra(id){T(await sb.from("extra_jobs").delete().eq("id",id))},
-  async saveStaff(r){const data={name:r.name,role:r.role,area:r.area,hours:r.hours,duties:r.duties,tasks:r.tasks,off:r.off||[]};T(await sb.from("staff").upsert({key:r.key,data,active:r.active,sort:r.sort,start_min:r.start_min},{onConflict:"key"}))},
-  async deleteStaff(key){T(await sb.from("staff").delete().eq("key",key))},
-  async account(o){await fn("staff-account",o,true)},
-  async changePw(p){await fn("staff-account",{op:"change_own",password:p},true)},
-  onChange(f){cb=f;const ch=sb.channel("kelp");["staff","attendance","task_done","extra_jobs","profiles"].forEach(t=>ch.on("postgres_changes",{event:"*",schema:"public",table:t},()=>f(t)));ch.subscribe()}
- }
-}
-const B=LIVE?SupaBackend():DemoBackend();
-
-/* =====================================================================
-   STATE
-   ===================================================================== */
-let me=null,tab="tasks",staff=[],att={},done={},ex={},accounts=[],booting=true,loginErr="",busy=false;
-let TD=today(),tday=TD,sel=TD,cm={y:new Date().getFullYear(),m:new Date().getMonth()},tg="all";
-let ed="",draft=null,addDraft=null,rmc="",lastTick="",pwShow=false,admDraft={u:"",p:""};
-const isTeam=()=>me&&(me.role=="admin"||me.role=="supervisor"),isAdmin=()=>me&&me.role=="admin";
-const S=()=>staff.filter(s=>s.active);
-const find=k=>staff.find(s=>s.key==k);
-const myStaff=()=>me&&me.staff_key?find(me.staff_key):null;
-const accOf=k=>accounts.find(a=>a.staff_key==k);
-const attOf=(k,d)=>att[d+"|"+k];
-const st=(k,d)=>(attOf(k,d)||{}).status||"";
-const wd=d=>(new Date(d+"T12:00:00").getDay()+6)%7,isOff=(s,d)=>(s.off||[]).includes(wd(d));
-const wkName=i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang],{weekday:"long"});
+const st=(n,d)=>att[d+"|"+n]||"";
 function tasksFor(s,date){const w=(new Date(date+"T12:00:00").getDay()+6)%7;
- const base=(s.tasks||[]).filter(x=>!x.days||!x.days.length||x.days.includes(w)).map(x=>({i:x.id,t:pick(x.t)}));
- const extra=Object.values(ex).filter(x=>x.day==date&&x.staff_key==s.key).map(x=>({i:"x"+x.id,t:x.text,xt:1}));return base.concat(extra)}
-
-/* ---------- toast ---------- */
-let toastT=0;function toast(msg,bad){const t=$("#toast");t.textContent=msg;t.className=bad?"bad show":"show";clearTimeout(toastT);toastT=setTimeout(()=>t.className=bad?"bad":"",2400)}
-/* ---------- check-in pop-ups for the admin ---------- */
-let seen=null,actx=null;
-function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}if(actx&&actx.state=="suspended")actx.resume()}catch(e){}}
-function chime(){if(lsg("kelp_sound")==="0"||!actx)return;try{const t=actx.currentTime;[[784,0],[1175,.13]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.45);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+.5)})}catch(e){}}
-function checkArrivals(){if(!me||!isAdmin()){seen=null;return}
- const cur=new Map();Object.values(att).forEach(r=>{if(r.day===TD&&(r.status==="P"||r.status==="T"))cur.set(r.staff_key,r)});
- if(seen){const fresh=[...cur.values()].filter(r=>!seen.has(r.staff_key)&&r.by!==me.uid);if(fresh.length)arrive(fresh)}
- seen=new Set(cur.keys())}
-function arrive(rows){if(rows.length>3)popup({many:rows.length,status:"P"});else rows.forEach((r,i)=>setTimeout(()=>popup(r),i*180));chime();try{navigator.vibrate&&navigator.vibrate([70,50,70])}catch(e){}}
-function popup(r){const box=$("#pops");if(!box)return;const s=r.many?null:find(r.staff_key),name=s?pick(s.name):"";
- const el=document.createElement("div");el.className="pop "+(r.status==="T"?"T":"P");el.setAttribute("role","alert");
- el.innerHTML=r.many?`<span class="av">${r.many}</span><span class="pt"><b>${esc(tr("many").replace("{n}",r.many))}</b></span><span class="px">×</span><i class="pl"></i>`
-  :`<span class="av">${esc(name.slice(0,1).toUpperCase())}</span><span class="pt"><b>${esc(name)}</b> ${tr("cin2")}<br><small>${tm(r.at)} · <span class="badge ${r.status}">${tr(r.status)}</span></small></span><span class="px">×</span><i class="pl"></i>`;
- box.prepend(el);while(box.children.length>4)box.lastChild.remove();
- void el.offsetWidth;requestAnimationFrame(()=>el.classList.add("in"));
- let gone=false;const close=()=>{if(gone)return;gone=true;el.classList.remove("in");el.classList.add("out");setTimeout(()=>el.remove(),280)};
- const t=setTimeout(close,7000);
- el.addEventListener("click",e=>{clearTimeout(t);close();if(!e.target.closest(".px")&&me){tab="att";tg="all";sel=TD;const n=new Date();cm={y:n.getFullYear(),m:n.getMonth()};render();scrollTo(0,0)}})}
-function errMsg(e){const m=(e&&e.message)||"";const map={password_taken:"ptaken",password_required:"pwreq",short:"short",needfn:"needfn",net:"offline",locked:"locked"};if(map[m])return tr(map[m]);if(!navigator.onLine)return tr("offline");return tr("failed")}
-
-/* ---------- data loading ---------- */
-const monthRange=()=>[ymd(new Date(cm.y,cm.m,1)),ymd(new Date(cm.y,cm.m+1,0))];
-async function loadStaff(){staff=await B.staff()}
-async function loadAcc(){accounts=isAdmin()?await B.accounts():[]}
-async function loadAtt(){const [a,b]=monthRange(),rows=await B.att(a,b);const extra=(TD<a||TD>b)?await B.att(TD,TD):[];const n={};rows.concat(extra).forEach(r=>n[r.day+"|"+r.staff_key]=r);att=n}
-async function loadDone(){const days=[...new Set([TD,tday])],rows=await B.done(days),n={};rows.forEach(r=>n[r.day+"|"+r.staff_key+"|"+r.task_id]=r);done=n}
-async function loadEx(){const rows=await B.extras(tday<TD?tday:TD),n={};rows.forEach(r=>n[r.id]=r);ex=n}
-async function loadAll(){await loadStaff();await Promise.all([loadAcc(),loadAtt(),loadDone(),loadEx()]);checkArrivals()}
-const pend=new Set();let pendT=0;
-function onRemote(t){if(!me)return;if(t=="signout"){afterOut();return}pend.add(t);clearTimeout(pendT);pendT=setTimeout(async()=>{const p=[...pend];pend.clear();const all=p.includes("all");try{const jobs=[];if(all||p.includes("staff"))jobs.push(loadStaff());if(all||p.includes("profiles"))jobs.push(loadAcc());if(all||p.includes("attendance"))jobs.push(loadAtt());if(all||p.includes("task_done"))jobs.push(loadDone());if(all||p.includes("extra_jobs"))jobs.push(loadEx());await Promise.all(jobs);checkArrivals();render()}catch(e){}},250)}
-
-/* =====================================================================
-   VIEWS
-   ===================================================================== */
-function logoSvg(){return $(".logo").outerHTML.replace('class="logo"','')}
-function vLogin(){return `<form class="card login" id="lf" autocomplete="on"><div class="lhead">${logoSvg()}<h2>${tr("app")}</h2><p class="mut">${tr("lhelp")}</p></div>
-<input type="text" name="username" autocomplete="username" value="kelp" hidden aria-hidden="true">
-<label for="lp">${tr("pass")}</label><div class="pw"><input id="lp" name="password" type="${pwShow?"text":"password"}" class="inp" autocomplete="current-password" maxlength="72" autofocus><button type="button" data-eye="1">${pwShow?tr("hide"):tr("show")}</button></div>
-<button class="btn wide" id="lgo" ${busy?"disabled":""}>${tr("login")}</button><p class="err" id="le">${esc(loginErr)}</p>
-<div class="lgrow">${LANGS.map(l=>`<button type="button" class="${lang==l[0]?"on":""}" data-l="${l[0]}">${l[2]}</button>`).join("")}</div>
-${B.live?"":`<p class="mut" style="text-align:center">${tr("demo")}<br>${tr("pass")}: admin123</p>`}</form>`}
-
-function whoBar(){const s=myStaff(),name=s?pick(s.name):(me.label||tr("radmin")),sub=s?pick(s.role):tr(me.role=="admin"?"radmin":"rsup2");
- return `<div class="who"><div class="nm"><div class="av">${esc((name||"?").slice(0,1).toUpperCase())}</div><span>${tr("hello")}, <b>${esc(name)}</b> <span class="mut">· ${esc(sub)}</span></span></div><button class="out" data-out="1">${tr("logout")}</button></div>`}
-
-function vInfo(s){return `<div class="card"><h3>${esc(pick(s.name))}</h3><p><b>${tr("role")}:</b> ${esc(pick(s.role))}</p><p><b>${tr("area")}:</b> ${esc(pick(s.area))}</p><p><b>${tr("time")}:</b> ${esc(s.hours)}</p><p><b>${tr("duty")}:</b> ${esc(pick(s.duties))}</p>${(s.off||[]).length?`<p><b>${tr("woff")}:</b> ${s.off.map(wkName).join(", ")}</p>`:""}</div>`}
-
-function checkCard(s){const a=attOf(s.key,TD);
- if(a)return `<div class="card"><h3>${tr("today")}</h3><p><span class="badge ${a.status}">${tr(a.status)}</span> ${a.status=="P"||a.status=="T"?`<span class="mut">${tr("cin")} ${tm(a.at)}</span>`:""}</p></div>`;
- return `<div class="card"><h3>${tr("notin")}</h3><div class="chk"><button class="btn" data-cin="1">${tr("checkin")}</button></div>${s.start_min!=null?`<p class="mut">${tr("late15")}</p>`:""}</div>`}
-
-function taskCard(s,day,canTick){const ts=tasksFor(s,day),c=ts.filter(x=>done[day+"|"+s.key+"|"+x.i]).length,team=isTeam();
- let h=`<div class="card"><h3>${esc(pick(s.name))} <span class="mut">${c} ${tr("of")} ${ts.length}</span></h3><div class="bar"><i style="transform:scaleX(${ts.length?(c/ts.length).toFixed(3):0})"></i></div>`;
- if(!ts.length)h+=`<p class="mut">${tr("notasks")}</p>`;
- ts.forEach(x=>{const k=day+"|"+s.key+"|"+x.i,d=done[k];h+=`<div class="task ${d?"d":""} ${d&&lastTick==k?"pop":""}"><span>${x.xt?"("+tr("xt")+") ":""}${esc(x.t)}</span>${d&&team&&d.at?`<small>${tm(d.at)}</small>`:""}<button class="btn" data-t="${esc(s.key)}|${esc(x.i)}" ${canTick?"":"disabled"}>${d?tr("done"):tr("mark")}</button></div>`});return h+"</div>"}
-
-function vTasks(){const s=myStaff();
- if(!isTeam()){if(!s)return `<div class="card full">${tr("inactive")}</div>`;
-  return `<h2>${tr("today")} – ${dl(TD,{weekday:"long",day:"numeric",month:"long"})}</h2>`+(isOff(s,TD)?`<div class="adm full">${tr("O")}</div>`:"")+checkCard(s)+taskCard(s,TD,true)+vInfo(s)}
- const list=S(),here=list.filter(x=>["P","T"].includes(st(x.key,tday))).length,expect=list.filter(x=>!isOff(x,tday)||st(x.key,tday)).length;let tot=0,dn=0;list.forEach(x=>{const ts=tasksFor(x,tday);tot+=ts.length;dn+=ts.filter(t=>done[tday+"|"+x.key+"|"+t.i]).length});
- const fut=tday>TD;
- let h=`<div class="dnav"><button data-dd="-1" aria-label="${tr("pr")}">‹</button><h2>${tday==TD?tr("today")+" – ":""}${dl(tday,{weekday:"long",day:"numeric",month:"long"})}</h2>${tday!=TD?`<button class="tdb" data-dd="0">${tr("today")}</button>`:""}<button data-dd="1" aria-label="${tr("nx")}" ${tday>=TD?"disabled":""}>›</button></div>`;
- h+=`<div class="strip"><div class="card"><span class="mut">${tr("here")}</span><b>${here} / ${expect}</b></div><div class="card"><span class="mut">${tr("tdone")}</span><b>${dn} / ${tot}</b></div></div>`;
- if(s&&s.active){if(tday==TD)h+=checkCard(s);h+=taskCard(s,tday,!fut)}
- h+=list.filter(x=>!s||x.key!=s.key).map(x=>taskCard(x,tday,!fut)).join("");return h}
-
+ const base=s.k.map((x,i)=>({i:String(i),t:pick(x.t),days:x.days})).filter(x=>!x.days||x.days.includes(w));
+ const extra=Object.values(ex).filter(x=>x.date==date&&x.name==s.n).map(x=>({i:"x"+x.id,t:x.text,xt:1}));return base.concat(extra)}
+function save(c,id,d){if(db)db.collection(c).doc(id).set(d).catch(()=>{})}
+function setSt(n,d,v){att[d+"|"+n]=v;save("att",d+"_"+n,{date:d,name:n,status:v});if(!db)lss("att",JSON.stringify(att));render()}
+function setDn(n,d,i,v){const k=d+"|"+n+"|"+i;if(v)dn[k]=1;else delete dn[k];save("done",d+"_"+n+"_"+i,{date:d,name:n,i:i,v:v?1:0});if(!db)lss("dn",JSON.stringify(dn));render()}
+const ST=["P","A","L","T"];
+function stBtns(n){const v=st(n,sel);return `<div class="st ${v?"has":""}">${ST.map(k=>`<button class="${v==k?"on "+k:""}" data-s="${n}|${k}">${tr(k)}</button>`).join("")}</div>`}
+function vInfo(s){return `<div class="card"><h3>${pick(s.nm)}</h3><p><b>${tr("role")}:</b> ${pick(s.r)}</p><p><b>${tr("area")}:</b> ${pick(s.a)}</p><p><b>${tr("time")}:</b> ${s.t}</p><p><b>${tr("duty")}:</b> ${pick(s.d)}</p></div>`}
+function taskCard(s){const ts=tasksFor(s,TODAY),c=ts.filter(x=>dn[TODAY+"|"+s.n+"|"+x.i]).length;
+ let h=`<div class="card"><h3>${pick(s.nm)} <span class="mut">${c} ${tr("of")} ${ts.length}</span></h3><div class="bar"><i style="width:${ts.length?c*100/ts.length:0}%"></i></div>`;
+ ts.forEach(x=>{const d=dn[TODAY+"|"+s.n+"|"+x.i];h+=`<div class="task ${d?"d":""}"><span>${x.xt?"("+tr("xt")+") ":""}${esc(x.t)}</span><button class="btn" data-t="${s.n}|${x.i}">${d?tr("done"):tr("mark")}</button></div>`});return h+"</div>"}
+function vTasks(){if(admin)return `<h2>${tr("today")} – ${dl(TODAY,{weekday:"long",day:"numeric",month:"long"})}</h2>`+S.map(taskCard).join("");
+ const s=find(user);if(!s)return `<div class="card full">${tr("pick")}</div>`;return `<h2>${tr("today")} – ${dl(TODAY,{weekday:"long",day:"numeric",month:"long"})}</h2>`+vInfo(s)+taskCard(s)}
 function mdays(){const n=new Date(cm.y,cm.m+1,0).getDate(),a=[];for(let d=1;d<=n;d++)a.push(ymd(new Date(cm.y,cm.m,d)));return a}
-function calendar(t,clickable){const days=mdays(),dow=(new Date(cm.y,cm.m,1).getDay()+6)%7,isCur=cm.y==new Date().getFullYear()&&cm.m==new Date().getMonth(),list=S();
+function calendar(t){const days=mdays(),dow=(new Date(cm.y,cm.m,1).getDay()+6)%7,isCur=cm.y==new Date().getFullYear()&&cm.m==new Date().getMonth();
  let h=`<div class="mh"><button data-mo="-1" aria-label="${tr("pr")}">‹</button><h3>${new Date(cm.y,cm.m,1).toLocaleDateString(LOC[lang],{month:"long",year:"numeric"})}</h3><button data-mo="1" ${isCur?"disabled":""} aria-label="${tr("nx")}">›</button></div><div class="cal">`;
  for(let i=0;i<7;i++)h+=`<div class="wh">${new Date(2024,0,1+i).toLocaleDateString(LOC[lang],{weekday:"short"})}</div>`;
  for(let i=0;i<dow;i++)h+=`<div class="cell blank"></div>`;
  days.forEach((d,i)=>{let cls="",body="";
-  if(t=="all"){const c={P:0,A:0,L:0,T:0};list.forEach(s=>{const v=st(s.key,d);if(v)c[v]++});body=`<span class="cnt">${ST.filter(k=>c[k]).map(k=>`<i class="${k}">${c[k]}</i>`).join("")}</span>`}
-  else{const v=st(t,d),so=find(t);if(v){cls=v;body=`<em>${tr("c"+v)}</em>`}else if(so&&isOff(so,d)){cls="O";body=`<em>${tr("cO")}</em>`}else body="<em></em>"}
-  const inner=`<b>${i+1}</b><small>${dl(d,{weekday:"short"})}</small>${body}`,c2=`cell ${cls} ${d==TD?"td":""}`;
-  h+=clickable?`<button class="${c2} ${d==sel?"sel":""}" data-d="${d}" ${d>TD?"disabled":""}>${inner}</button>`:`<div class="${c2}">${inner}</div>`});return h+"</div>"}
-function stBtns(k){const v=st(k,sel);return `<div class="st ${v?"has":""}">${ST.map(x=>`<button class="${v==x?"on "+x:""}" data-s="${esc(k)}|${x}">${tr(x)}</button>`).join("")}</div>`}
-function sumTable(list){const days=mdays().filter(d=>d<=TD);return `<div class="card tb full"><h3>${tr("sum")}</h3><table><tr><th></th>${ST.map(k=>`<th>${tr(k)}</th>`).join("")}<th>${tr("cO")}</th><th>${tr("nm")}</th></tr>${list.map(s=>{const c=ST.map(k=>days.filter(d=>st(s.key,d)==k).length),o=days.filter(d=>!st(s.key,d)&&isOff(s,d)).length,n=days.length-c.reduce((a,b)=>a+b,0)-o;return `<tr><td>${esc(pick(s.name))}</td>${c.map(x=>`<td>${x}</td>`).join("")}<td class="mut">${o}</td><td class="mut">${n}</td></tr>`}).join("")}</table></div>`}
-function vAtt(){
- if(!isTeam()){const s=myStaff();if(!s)return `<div class="card full">${tr("inactive")}</div>`;return `<h2>${tr("att")}</h2>${checkCard(s)}<div class="card">${calendar(s.key,false)}</div>${sumTable([s])}`}
- if(tg!="all"&&!S().some(s=>s.key==tg))tg="all";
- const list=tg=="all"?S():[find(tg)],a=attOf;
- let h=`<h2>${tr("att")}</h2><div class="full"><select id="tg" class="inp" data-ctl="1" style="max-width:340px">${[["all",tr("all")]].concat(S().map(s=>[s.key,pick(s.name)])).map(o=>`<option value="${esc(o[0])}" ${o[0]==tg?"selected":""}>${esc(o[1])}</option>`).join("")}</select></div>`;
- h+=`<div class="two"><div class="card">${calendar(tg,true)}</div><div class="card"><h3>${dl(sel,{weekday:"long",day:"numeric",month:"long"})}</h3>`;
- list.forEach(s=>{const r=a(s.key,sel),note=r&&r.at?`<small class="mut">${tm(r.at)}${r.by&&r.by==accOf(s.key)?.id?" · "+tr("self"):""}</small>`:"";h+=list.length>1?`<div class="arow"><b>${esc(pick(s.name))} ${note}</b>${stBtns(s.key)}</div>`:`${note}${stBtns(s.key)}`});
- return h+"</div></div>"+sumTable(list)}
-
-function vExtra(){const ups=Object.values(ex).filter(x=>x.day>=TD).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0);
- return `<h2>${tr("extra")}</h2><div class="card"><label for="xp">${tr("who")}</label><select id="xp" class="inp">${S().map(s=>`<option value="${esc(s.key)}">${esc(pick(s.name))}</option>`).join("")}</select><label for="xd">${tr("date")}</label><input type="date" id="xd" class="inp" min="${TD}" value="${TD}"><label for="xt">${tr("what")}</label><input id="xt" class="inp" maxlength="120"><button class="btn" id="xa">${tr("add")}</button></div>
-<div class="card"><h3>${tr("up")}</h3>${ups.length?ups.map(x=>{const s=find(x.staff_key);return `<div class="row"><span><b>${esc(s?pick(s.name):x.staff_key)}</b> · ${dl(x.day,{weekday:"short",day:"numeric",month:"short"})}<br>${esc(x.text)}</span><button class="btn red sm" data-rx="${esc(x.id)}">${tr("rm")}</button></div>`}).join(""):`<p class="mut">${tr("nothing")}</p>`}</div>`}
-
-/* ---------- staff editor (admin) ---------- */
-function blankDraft(){return{key:"",name:"",role:"",area:"",duties:"",sh:[["",""],["",""],["",""]],off:[],tasks:[{id:"n"+uid(),text:"",days:[]}],p:"",r:"staff"}}
-function draftOf(s){const a=accOf(s.key),sh=parseT(s.hours).slice(0,3).map(x=>[String(x[0]),String(x[1])]);while(sh.length<3)sh.push(["",""]);
- return{key:s.key,name:pick(s.name),role:pick(s.role),area:pick(s.area),duties:pick(s.duties),sh,off:(s.off||[]).slice(),tasks:(s.tasks||[]).map(x=>({id:x.id,text:pick(x.t),days:(x.days||[]).slice()})),p:"",r:a?a.role:"staff"}}
-function timeOpts(v){let o=`<option value=""></option>`;for(let m=0;m<1440;m+=15)o+=`<option value="${m}" ${String(m)===v?"selected":""}>${fmt(m)}</option>`;return o}
-function staffForm(d,dr,isNew){const f=(k,l,max)=>`<label>${l}</label><input class="inp" data-f="${k}" data-ctl="1" maxlength="${max}" value="${esc(d[k])}">`;
- const wk=[0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(LOC[lang],{weekday:"narrow"}));
- let h=`<div data-dr="${dr}"><p class="mut">${tr("pnote")}</p>${f("name",tr("pn"),40)}${f("role",tr("role"),60)}<label>${tr("time")}</label>`;
- for(let i=0;i<3;i++)h+=`<div class="tr2"><span>${tr("sft")} ${i+1}</span><select class="inp" data-f="sh.${i}.0" data-ctl="1" aria-label="${tr("fr")}">${timeOpts(d.sh[i][0])}</select><select class="inp" data-f="sh.${i}.1" data-ctl="1" aria-label="${tr("to")}">${timeOpts(d.sh[i][1])}</select></div>`;
- h+=`<label>${tr("woff")}</label><div class="days" style="margin:0 0 10px">${wk.map((w,j)=>`<button class="${d.off.includes(j)?"on":""}" data-off="${j}" aria-pressed="${d.off.includes(j)}">${esc(w)}</button>`).join("")}<small>${d.off.length?"":tr("nooff")}</small></div>${f("area",tr("area"),80)}<label>${tr("duty")}</label><textarea class="inp" rows="2" data-f="duties" data-ctl="1" maxlength="300">${esc(d.duties)}</textarea><label>${tr("pj")}</label>`;
- d.tasks.forEach((t,i)=>{h+=`<div class="trow"><div class="top"><input class="inp" data-f="tasks.${i}.text" data-ctl="1" maxlength="120" value="${esc(t.text)}" aria-label="${tr("pj")} ${i+1}"><button class="x" data-rt="${i}" aria-label="${tr("rm")}">×</button></div><div class="days">${wk.map((w,j)=>`<button class="${t.days.includes(j)?"on":""}" data-wd="${i}|${j}" aria-pressed="${t.days.includes(j)}">${esc(w)}</button>`).join("")}<small>${t.days.length?tr("days"):tr("every")}</small></div></div>`});
- h+=`<button class="btn grey sm" data-at="1">${tr("addtask")}</button>`;
- const has=!isNew&&!!accOf(d.key);
- const login=`<div class="sec"><h3>${tr("acc")}</h3><p class="mut">${has?`<b class="ok">${tr("haslog")}</b> · `:isNew?"":tr("nolog")+" · "}${tr("pwnote")}</p><label>${tr("setpw")}</label><input class="inp" data-f="p" data-ctl="1" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(d.p)}">${has?`<p class="mut">${tr("pwkeep")}</p>`:""}<label>${tr("access")}</label><select class="inp" data-f="r" data-ctl="1"><option value="staff" ${d.r=="staff"?"selected":""}>${tr("rstaff")}</option><option value="supervisor" ${d.r=="supervisor"?"selected":""}>${tr("rsup")}</option></select>${isNew?"":`<button class="btn" data-sl="1">${tr("savelog")}</button>${has?` <button class="btn red" data-ol="1">${rmc=="o"+d.key?tr("rmc"):tr("offlog")}</button>`:""}`}${msg(dr+"lm")}</div>`;
- return h+`${msg(dr+"m")}${isNew?login+`<button class="btn wide" id="pa">${tr("addp")}</button>`:`<button class="btn" id="esv">${tr("sv")}</button> <button class="btn grey" id="ecx">${tr("cancel")}</button>`+login}</div>`}
-function vPeople(){if(!addDraft)addDraft=blankDraft();const rem=staff.filter(s=>!s.active);
- if(ed&&(!draft||draft.key!=ed)){const s=find(ed);draft=s?draftOf(s):null;if(!s)ed=""}
- return `<h2>${tr("pp")}</h2>${ed&&draft?`<div class="card"><h3>${tr("ee")}</h3><label>${tr("chs")}</label><select id="e_who" class="inp" data-ctl="1">${S().map(x=>`<option value="${esc(x.key)}" ${x.key==ed?"selected":""}>${esc(pick(x.name))}</option>`).join("")}</select>${staffForm(draft,"ed",false)}</div>`:""}
-<div class="card"><h3>${tr("cur")}</h3>${S().map(s=>{const a=accOf(s.key);return `<div class="row"><span><b>${esc(pick(s.name))}</b><br><span class="mut">${esc(pick(s.role))} · ${a?(a.role=="supervisor"?tr("rsup2"):tr("haslog")):tr("nolog")}</span></span><span class="acts"><button class="btn sm" data-ed="${esc(s.key)}">${tr("ed")}</button><button class="btn red sm" data-rp="${esc(s.key)}">${rmc==s.key?tr("rmc"):tr("rm")}</button></span></div>`}).join("")}<p class="mut">${tr("rmnote")}</p></div>
-${rem.length?`<div class="card"><h3>${tr("rmd")}</h3>${rem.map(s=>`<div class="row"><b>${esc(pick(s.name))}</b><span class="acts"><button class="btn sm" data-rs="${esc(s.key)}">${tr("rs")}</button><button class="btn red sm" data-rf="${esc(s.key)}">${rmc=="f"+s.key?tr("rmc"):tr("rf")}</button></span></div>`).join("")}<p class="mut">${tr("rfnote")}</p></div>`:""}
-<div class="card"><h3>${tr("addp")}</h3>${staffForm(addDraft,"add",true)}</div>`}
-
-function vCp(){const adm=accounts.filter(a=>a.role=="admin"),snd=lsg("kelp_sound")!=="0";
- return `<h2>${tr("cp")}</h2>${me.must?`<div class="adm full">${tr("must")}</div>`:""}<div class="card"><h3>${tr("cpo")}</h3><label for="npw">${tr("npw")}</label><input type="password" id="npw" class="inp" autocomplete="new-password"><label for="npw2">${tr("npw2")}</label><input type="password" id="npw2" class="inp" autocomplete="new-password"><button class="btn" id="cpb">${tr("cpo")}</button>${msg("cpm")}</div>
-<div class="card"><h3>${tr("alerts")}</h3><p class="mut">${tr("alnote")}</p><p><b>${tr("snd")}:</b> <button class="btn sm ${snd?"":"grey"}" data-snd="1">${snd?tr("son"):tr("soff")}</button></p><button class="btn grey" data-testpop="1">${tr("test")}</button></div>
-<div class="card"><h3>${tr("admins")}</h3>${adm.map(a=>`<div class="row"><b>${esc(a.label||tr("radmin"))}${a.id==me.uid?` <span class="mut">(${tr("you")})</span>`:""}</b>${a.id==me.uid?"":`<button class="btn red sm" data-ra="${esc(a.id)}">${rmc=="a"+a.id?tr("rmc"):tr("rm")}</button>`}</div>`).join("")}
-<div class="sec"><label for="au">${tr("aname")}</label><input id="au" class="inp" maxlength="40"><label for="ap">${tr("setpw")}</label><input id="ap" class="inp" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="mut">${tr("pwnote")}</p><button class="btn" id="aa">${tr("addadm")}</button>${msg("am")}</div></div>`}
-
-/* =====================================================================
-   RENDER — full swap + entry animation when the screen changes,
-   otherwise a light DOM "morph" so transitions run and typing is kept.
-   ===================================================================== */
-function morph(from,to){const a=[...from.childNodes],b=[...to.childNodes];
- for(let i=0;i<b.length;i++){const o=a[i],n=b[i];
-  if(!o){from.appendChild(n);continue}
-  if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||(o.id||"")!==(n.id||"")){from.replaceChild(n,o);continue}
-  if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;continue}
-  for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);
-  for(const at of [...n.attributes])if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
-  const ctl=n.hasAttribute("data-ctl");
-  if(o.nodeName=="TEXTAREA"||o.nodeName=="INPUT"){if(ctl&&o.value!==n.value)o.value=n.value;continue}
-  morph(o,n);
-  if(o.nodeName=="SELECT"&&ctl&&o.value!==n.value)o.value=n.value}
- for(let i=a.length-1;i>=b.length;i--)if(a[i].parentNode===from)from.removeChild(a[i])}
-let lastKey="",enterT=0;
-function render(){
- const r=document.documentElement;r.lang=lang;r.dataset.theme=theme;document.body.classList.toggle("out",!me);
- const thl=theme=="dark"?tr("lt"):tr("dk");$("#th").textContent=thl;
- $("#lg").innerHTML=LANGS.map(l=>`<button class="hb ${lang==l[0]?"on":""}" data-l="${l[0]}" aria-label="${l[2]}">${l[1]}</button>`).join("");
- if(me){if(!isAdmin()&&["pp","cp"].includes(tab))tab="tasks";if(!isTeam()&&tab=="extra")tab="tasks";if(tab!="pp"){ed="";draft=null}
-  const tabs=["tasks","att"].concat(isTeam()?["extra"]:[]).concat(isAdmin()?["pp","cp"]:[]);
-  $("#nv").innerHTML=tabs.map(k=>`<button class="hb ${tab==k?"on":""}" data-n="${k}">${tr(k)}</button>`).join("")+`<div class="sb"><button class="hb" data-th="1">${thl}</button><div class="sbl">${LANGS.map(l=>`<button class="hb ${lang==l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("")}</div></div>`}
- else $("#nv").innerHTML="";
- let h,key;
- if(booting){h=`<div class="spin"></div>`;key="boot"}
- else if(!me){h=vLogin();key="login"}
- else{key=tab+"|"+ed;h=whoBar()+(B.live?"":`<p class="mut">${tr("demo")}</p>`)+(tab=="tasks"?vTasks():tab=="att"?vAtt():tab=="extra"?vExtra():tab=="pp"?vPeople():vCp())}
- const m=$("#m");
- if(key!==lastKey){if(lastKey!=="")msgs={};m.innerHTML=h;m.classList.remove("enter");void m.offsetWidth;m.classList.add("enter");clearTimeout(enterT);enterT=setTimeout(()=>m.classList.remove("enter"),700);lastKey=key}
- else{const t=document.createElement("div");t.innerHTML=h;morph(m,t)}
- const lf=$("#lf");if(lf)lf.onsubmit=e=>{e.preventDefault();doLogin()};
-}
-
-/* =====================================================================
-   ACTIONS
-   ===================================================================== */
-async function doLogin(){if(busy)return;unlockAudio();const p=$("#lp").value.trim();loginErr="";
- if(!p){$("#lp").focus();return}
- busy=true;render();
- try{me=await B.signIn(p);seen=null;await loadAll();tab=me.must?"cp":"tasks";loginErr=""}
- catch(e){me=null;loginErr=e.message=="noacc"?tr("noacc"):e.message=="locked"?tr("locked"):e.message=="needfn"?tr("needfn"):e.message=="net"||!navigator.onLine?tr("offline"):e.message=="bad"?tr("bad"):tr("failed")}
- busy=false;render();if(!me){const lp=$("#lp");if(lp){lp.value="";lp.focus()}}}
-async function doLogout(){await B.signOut();afterOut()}
-function afterOut(){me=null;seen=null;tab="tasks";TD=today();tday=TD;sel=TD;{const n=new Date();cm={y:n.getFullYear(),m:n.getMonth()}}rmc="";msgs={};ed="";draft=null;addDraft=null;staff=[];att={};done={};ex={};accounts=[];tg="all";loginErr="";render()}
-
-async function act(fn,undo){try{await fn()}catch(e){undo&&undo();toast(errMsg(e),true);render();onRemote("all")}}
-function toggleDone(k,i){const day=isTeam()?tday:TD,key=day+"|"+k+"|"+i,was=done[key];
- if(was)delete done[key];else{done[key]={day,staff_key:k,task_id:i,at:new Date().toISOString()};lastTick=key}render();
- act(()=>B.setDone(day,k,i,!was),()=>{if(was)done[key]=was;else delete done[key]})}
-function setAtt(k,v){const key=sel+"|"+k,was=att[key],nv=st(k,sel)==v?"":v;
- if(nv)att[key]={day:sel,staff_key:k,status:nv,at:new Date().toISOString(),by:me.uid};else delete att[key];render();
- act(()=>B.setAtt(sel,k,nv),()=>{if(was)att[key]=was;else delete att[key]})}
-async function checkIn(){try{const s=await B.checkIn();await loadAtt();render();toast(tr(s)+" ✓")}catch(e){toast(errMsg(e),true)}}
-async function addExtra(){const t=$("#xt").value.trim();if(!t){$("#xt").focus();return}const d=$("#xd").value||TD,k=$("#xp").value;if(!k)return;
- try{await B.addExtra(d<TD?TD:d,k,t);$("#xt").value="";await loadEx();render();toast(tr("saved"))}catch(e){toast(errMsg(e),true)}}
-
-function setPath(o,path,v){const p=path.split(".");let x=o;for(let i=0;i<p.length-1;i++)x=x[p[i]];x[p[p.length-1]]=v}
-const drOf=el=>{const w=el.closest("[data-dr]");return w?(w.dataset.dr=="ed"?draft:addDraft):null};
-function readShifts(d){const arr=[];let bad=false;d.sh.forEach(([a,b])=>{if(a===""&&b==="")return;if(a===""||b===""||+b<=+a){bad=true;return}arr.push([+a,+b])});return{arr,bad}}
-function buildRow(d,base){const L=(txt,old)=>old&&pick(old)===txt?old:[txt,txt,txt];const T=readShifts(d);
- const oldT={};(base&&base.tasks||[]).forEach(t=>oldT[t.id]=t);
- const tasks=d.tasks.map(t=>({id:t.id,text:t.text.trim(),days:t.days.slice().sort()})).filter(t=>t.text).slice(0,40).map(t=>{const o=oldT[t.id];return{id:o?t.id:"t"+uid(),t:L(t.text,o&&o.t),days:t.days.length&&t.days.length<7?t.days:null}});
- const oldHours=base?base.hours:"",hours=JSON.stringify(parseT(oldHours))===JSON.stringify(T.arr)?oldHours:fmtT(T.arr);
- return{key:base?base.key:"",off:d.off.slice().sort(),name:L(d.name.trim(),base&&base.name),role:L(d.role.trim(),base&&base.role),area:L(d.area.trim(),base&&base.area),duties:L(d.duties.trim(),base&&base.duties),hours,tasks,active:base?base.active:true,sort:base?base.sort:Math.max(0,...staff.map(s=>s.sort||0))+1,start_min:startMin(hours)}}
-let msgs={};const msg=id=>{const x=msgs[id]||["",0];return `<p class="${x[1]?"ok":"err"}" id="${id}">${esc(x[0])}</p>`};
-const say=(id,m,ok)=>{msgs[id]=[m,ok?1:0];const e=$("#"+id);if(e){e.textContent=m;e.className=ok?"ok":"err"}};
-async function saveEdit(){const base=find(ed);if(!base||!draft)return;if(!draft.name.trim()){say("edm",tr("pn")+" ?");return}if(readShifts(draft).bad){say("edm",tr("terr"));return}
- try{await B.saveStaff(buildRow(draft,base));ed="";draft=null;await loadStaff();render();toast(tr("saved"))}catch(e){say("edm",errMsg(e))}}
-function loginPayload(d,key){const p=d.p.trim();if(p&&p.length<MINPW)throw new Error("short");const s=find(key);return{op:"upsert",staff_key:key,password:p||undefined,role:d.r=="supervisor"?"supervisor":"staff",label:d.name.trim()||(s?pick(s.name):"")}}
-async function saveLogin(){if(!draft)return;try{const pl=loginPayload(draft,draft.key);if(!pl.password&&!accOf(draft.key))throw new Error("password_required");await B.account(pl);draft.p="";await loadAcc();render();say("edlm",tr("saved"),1);toast(tr("saved"))}catch(e){say("edlm",errMsg(e))}}
-async function addPerson(){const d=addDraft;if(!d.name.trim()){say("addm",tr("pn")+" ?");return}if(readShifts(d).bad){say("addm",tr("terr"));return}
- let pl=null;if(d.p.trim()){try{pl=loginPayload(d,null)}catch(e){say("addlm",errMsg(e));return}}
- let key=d.name.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu,"").trim().replace(/\s+/g,"_")||"staff";const b=key;let c=2;while(staff.some(x=>x.key==key))key=b+"_"+c++;
- const row=buildRow(d,null);row.key=key;
- try{await B.saveStaff(row)}catch(e){say("addm",errMsg(e));return}
- let loginErrMsg="";if(pl){pl.staff_key=key;try{await B.account(pl)}catch(e){loginErrMsg=errMsg(e)}}
- addDraft=blankDraft();await loadStaff();await loadAcc();render();
- if(loginErrMsg){ed=key;draft=null;tab="pp";render();say("edlm",loginErrMsg);scrollTo(0,0)}else toast(tr("saved"))}
-async function loginOff(k){try{await B.account({op:"delete",staff_key:k});await loadAcc();render();toast(tr("removed"))}catch(e){toast(errMsg(e),true)}}
-async function removeStaff(k){const s=find(k);if(!s)return;try{if(accOf(k))await B.account({op:"delete",staff_key:k});await B.saveStaff(Object.assign({},s,{active:false}));if(ed==k){ed="";draft=null}await loadStaff();await loadAcc();render();toast(tr("removed"))}catch(e){toast(errMsg(e),true)}}
-async function restoreStaff(k){const s=find(k);if(!s)return;try{await B.saveStaff(Object.assign({},s,{active:true}));await loadStaff();ed=k;draft=null;render();scrollTo(0,0)}catch(e){toast(errMsg(e),true)}}
-async function deleteForever(k){try{if(accOf(k))await B.account({op:"delete",staff_key:k});await B.deleteStaff(k);await loadAll();render();toast(tr("removed"))}catch(e){toast(errMsg(e),true)}}
-async function changePw(){const a=$("#npw").value,b=$("#npw2").value;if(a.trim().length<MINPW){say("cpm",tr("short"));return}if(a!==b){say("cpm",tr("nomatch"));return}
- try{await B.changePw(a.trim());me.must=false;$("#npw").value="";$("#npw2").value="";render();say("cpm",tr("changed"),1);toast(tr("changed"))}catch(e){say("cpm",errMsg(e))}}
-async function addAdmin(){const u=$("#au").value.trim(),p=$("#ap").value.trim();if(!u){$("#au").focus();say("am",tr("aname")+" ?");return}if(p.length<MINPW){say("am",tr("short"));return}
- try{await B.account({op:"upsert",label:u,password:p,role:"admin",staff_key:null});$("#au").value="";$("#ap").value="";await loadAcc();render();toast(tr("saved"))}catch(e){say("am",errMsg(e))}}
-async function removeAdmin(id){try{await B.account({op:"delete",id});await loadAcc();render();toast(tr("removed"))}catch(e){toast(errMsg(e),true)}}
-async function shiftMonth(n){let m=cm.m+n,y=cm.y;if(m<0){m=11;y--}if(m>11){m=0;y++}cm={y,m};const [a,b]=monthRange();if(sel<a||sel>b)sel=b<TD?b:TD;render();try{await loadAtt();render()}catch(e){}}
-async function shiftDay(n){tday=n==0?TD:addDays(tday,n);if(tday>TD)tday=TD;render();try{await Promise.all([loadDone(),loadEx()]);render()}catch(e){}}
-
-/* ---------- events ---------- */
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
- unlockAudio();if(!D.rp&&!D.rf&&!D.ra&&!D.ol)rmc="";
- if(D.l){lang=D.l;lss("lang",lang);render()}
+  if(t=="all"){const c={P:0,A:0,L:0,T:0};S.forEach(s=>{const v=st(s.n,d);if(v)c[v]++});body=`<span class="cnt">${ST.filter(k=>c[k]).map(k=>`<i class="${k}">${c[k]}</i>`).join("")}</span>`}
+  else{const v=st(t,d);if(v){cls=v;body=`<em>${tr("c"+v)}</em>`}else body="<em></em>"}
+  h+=`<button class="cell ${cls} ${d==sel?"sel":""}" data-d="${d}" ${d>TODAY?"disabled":""}><b>${i+1}</b><small>${dl(d,{weekday:"short"})}</small>${body}</button>`});return h+"</div>"}
+function vAtt(){if(!admin&&!find(user))return `<div class="card full">${tr("pick")}</div>`;const t=admin?tg:user,list=t=="all"?S:[find(t)];
+ let h=`<h2>${tr("att")}</h2>`;
+ if(admin)h+=`<div class="full"><select id="tg" class="inp" style="max-width:340px">${[["all",tr("all")]].concat(S.map(s=>[s.n,pick(s.nm)])).map(o=>`<option value="${o[0]}" ${o[0]==t?"selected":""}>${o[1]}</option>`).join("")}</select></div>`;
+ h+=`<div class="two"><div class="card">${calendar(t)}</div><div class="card"><h3>${dl(sel,{weekday:"long",day:"numeric",month:"long"})}</h3>`;
+ list.forEach(s=>{h+=list.length>1?`<div class="arow"><b>${pick(s.nm)}</b>${stBtns(s.n)}</div>`:stBtns(s.n)});h+="</div></div>";
+ const days=mdays().filter(d=>d<=TODAY);
+ h+=`<div class="card tb full"><h3>${tr("sum")}</h3><table><tr><th></th>${ST.map(k=>`<th>${tr(k)}</th>`).join("")}</tr>${list.map(s=>`<tr><td>${pick(s.nm)}</td>${ST.map(k=>`<td>${days.filter(d=>st(s.n,d)==k).length}</td>`).join("")}</tr>`).join("")}</table></div>`;return h}
+function vExtra(){const ups=Object.values(ex).filter(x=>x.date>=TODAY).sort((a,b)=>a.date<b.date?-1:1);
+ return `<h2>${tr("extra")}</h2><div class="card"><label>${tr("who")}</label><select id="xp" class="inp">${S.map(s=>`<option value="${s.n}">${pick(s.nm)}</option>`).join("")}</select><label>${tr("date")}</label><input type="date" id="xd" class="inp" min="${TODAY}" value="${TODAY}"><label>${tr("what")}</label><input id="xt" class="inp" maxlength="120"><button class="btn" id="xa">${tr("add")}</button></div><div class="card"><h3>${tr("up")}</h3>${ups.length?ups.map(x=>`<div class="row"><span><b>${esc(x.name)}</b> · ${dl(x.date,{day:"numeric",month:"short"})}<br>${esc(x.text)}</span><button class="btn" style="background:var(--no)" data-rx="${esc(x.id)}">${tr("rm")}</button></div>`).join(""):`<p class="mut">${tr("nothing")}</p>`}</div>`}
+const A3=x=>Array(3).fill(esc(x)),KS=a=>a.map(x=>({t:[x,x,x],days:null}));
+function rebuildS(){S=[];BASE.forEach(b=>{const p=people[b.n];if(p&&p.del)return;const o=(p&&p.ov)||{};S.push({n:b.n,nm:o.name!=null?A3(o.name):b.nm,r:o.r!=null?A3(o.r):b.r,a:o.a!=null?A3(o.a):b.a,t:o.t!=null?esc(o.t):b.t,d:o.d!=null?A3(o.d):b.d,k:o.k?KS(o.k):b.k,base:1})});
+ Object.values(people).filter(p=>!p.del&&p.name&&!BASE.some(b=>b.n==p.n)).forEach(p=>S.push({n:p.n,nm:A3(p.name),r:A3(p.r||""),a:A3(p.a||""),t:esc(p.t||""),d:A3(p.d||""),k:KS(p.k||[]),base:0}))}
+function put(n){if(db){if(people[n])db.collection("people").doc(n).set(people[n]).catch(()=>{});else db.collection("people").doc(n).delete().catch(()=>{})}else lss("ppl",JSON.stringify(people));rebuildS()}
+function rawOf(n){const p=people[n]||{},b=BASE.find(x=>x.n==n);if(!b)return{name:p.name||"",r:p.r||"",a:p.a||"",t:p.t||"",d:p.d||"",k:(p.k||[]).join("\n")};const o=p.ov||{};return{name:o.name!=null?o.name:pick(b.nm),r:o.r!=null?o.r:pick(b.r),a:o.a!=null?o.a:pick(b.a),t:o.t!=null?o.t:b.t,d:o.d!=null?o.d:pick(b.d),k:o.k?o.k.join("\n"):b.k.map(x=>pick(x.t)).join("\n")}}
+const fmt=m=>{const h=Math.floor(m/60),mi=m%60;return(h%12||12)+":"+String(mi).padStart(2,"0")+" "+(h>=12?"PM":"AM")};
+const TO=(()=>{let o="";for(let m=0;m<1440;m+=15)o+=`<option value="${m}">${fmt(m)}</option>`;return o})();
+function parseT(t){const out=[],mm=(m,ap)=>(+m[1]%12+(ap=="PM"?12:0))*60+(+m[2]||0);String(t||"").split(";").forEach(seg=>{const ms=[...seg.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/gi)];if(ms.length<2)return;const a=ms[0],b=ms[1],apb=(b[3]||a[3]||"AM").toUpperCase();let apa=(a[3]||apb).toUpperCase();const e=mm(b,apb);let st=mm(a,apa);if(!a[3]&&st>e)st=mm(a,apa=="PM"?"AM":"PM");if(st<e)out.push([st,e])});return out}
+const fmtT=a=>a.map(x=>fmt(x[0])+"–"+fmt(x[1])).join("; ");
+function timeSel(pre,t){const sh=parseT(t);let h="";for(let i=0;i<3;i++){const x=sh[i],pk=(v)=>TO.replace(`value="${v}">`,`value="${v}" selected>`);h+=`<div class="tr2"><span>${tr("sft")} ${i+1}</span><select id="${pre}_s${i}" class="inp" aria-label="${tr("fr")}"><option value="">${tr("fr")}</option>${x?pk(x[0]):TO}</select><select id="${pre}_e${i}" class="inp" aria-label="${tr("to")}"><option value="">${tr("to")}</option>${x?pk(x[1]):TO}</select></div>`}return h}
+function readT(pre){const arr=[];let bad=false;for(let i=0;i<3;i++){const a=$("#"+pre+"_s"+i).value,b=$("#"+pre+"_e"+i).value;if(a===""&&b==="")continue;if(a===""||b===""||+b<=+a){bad=true;continue}arr.push([+a,+b])}return{arr,bad}}
+function vEdit(){const n=ed;if(!S.find(x=>x.n==n))return"";const v=rawOf(n),f=(id,l,x)=>`<label>${l}</label><input id="${id}" class="inp" maxlength="80" value="${esc(x)}">`;
+ return `<div class="card"><h3>${tr("ee")}</h3><label>${tr("chs")}</label><select id="e_who" class="inp">${S.map(x=>`<option value="${x.n}" ${x.n==n?"selected":""}>${pick(x.nm)}</option>`).join("")}</select><p class="mut">${tr("pnote")}</p>${f("e_name",tr("pn"),v.name)}${f("e_r",tr("role"),v.r)}<label>${tr("time")}</label>${timeSel("e",v.t)}${f("e_a",tr("area"),v.a)}<label>${tr("duty")}</label><textarea id="e_d" class="inp" rows="3" maxlength="300">${esc(v.d)}</textarea><label>${tr("pj")}</label><textarea id="e_k" class="inp" rows="6" maxlength="1500">${esc(v.k)}</textarea><p class="err" id="em"></p><button class="btn" id="esv">${tr("sv")}</button> <button class="btn" id="ecx" style="background:#777">${tr("cancel")}</button></div>`}
+function saveEdit(){const n=ed,g=i=>$("#"+i).value.trim(),cur=rawOf(n),L=x=>x.split("\n").map(y=>y.trim()).filter(Boolean).slice(0,40),nw={name:g("e_name"),r:g("e_r"),a:g("e_a"),d:g("e_d"),k:L(g("e_k")).join("\n")},T=readT("e");if(!nw.name)return;if(T.bad){$("#em").textContent=tr("terr");return}cur.k=L(cur.k).join("\n");const p=people[n]||{n},tch=JSON.stringify(parseT(cur.t))!==JSON.stringify(T.arr);
+ if(BASE.some(b=>b.n==n)){const ov=Object.assign({},p.ov||{});["name","r","a","d"].forEach(f=>{if(nw[f]!==cur[f])ov[f]=nw[f]});if(tch)ov.t=fmtT(T.arr);if(nw.k!==cur.k)ov.k=nw.k?nw.k.split("\n"):[];people[n]=Object.assign({},p,{n,ov})}
+ else people[n]=Object.assign({},p,{n,name:nw.name,r:nw.r,a:nw.a,t:tch?fmtT(T.arr):(p.t||""),d:nw.d,k:nw.k?nw.k.split("\n"):[]});
+ ed="";skipKeep=true;put(n);render()}
+function vPeople(){const rem=Object.values(people).filter(p=>p.del&&!p.gone);return `<h2>${tr("pp")}</h2>${ed?vEdit():""}<div class="card"><h3>${tr("addp")}</h3><p class="mut">${tr("pnote")}</p><label>${tr("pn")}</label><input id="pname" class="inp" maxlength="40"><label>${tr("role")}</label><input id="prole" class="inp" maxlength="60"><label>${tr("time")}</label>${timeSel("p","")}<label>${tr("area")}</label><input id="parea" class="inp" maxlength="80"><label>${tr("duty")}</label><textarea id="pduty" class="inp" rows="2" maxlength="300"></textarea><label>${tr("pj")}</label><textarea id="pjobs" class="inp" rows="5" maxlength="1500"></textarea><button class="btn" id="pa">${tr("addp")}</button><p class="err" id="pm"></p></div><div class="card"><h3>${tr("cur")}</h3>${S.map(s=>`<div class="row"><span><b>${pick(s.nm)}</b><br><span class="mut">${pick(s.r)}</span></span><span style="display:flex;gap:6px"><button class="btn" data-ed="${s.n}">${tr("ed")}</button><button class="btn" style="background:var(--no)" data-rp="${s.n}">${rmc==s.n?tr("rmc"):tr("rm")}</button></span></div>`).join("")}</div>${rem.length?`<div class="card"><h3>${tr("rmd")}</h3>${rem.map(p=>{const b=BASE.find(x=>x.n==p.n);return `<div class="row"><b>${b?pick(b.nm):esc(p.name||p.n)}</b><span style="display:flex;gap:6px"><button class="btn" data-rs="${p.n}">${tr("rs")}</button><button class="btn" style="background:var(--no)" data-rf="${p.n}">${rmc=="f"+p.n?tr("rmc"):tr("rf")}</button></span></div>`}).join("")}</div>`:""}`}
+function addPerson(){const g=i=>$("#"+i).value.trim(),name=g("pname"),m=$("#pm"),T=readT("p");let n=name.replace(/[^\p{L}\p{M}\p{N}\s]/gu,"").trim().replace(/\s+/g,"_");if(!n){m.textContent=tr("pn")+" ?";return}if(T.bad){m.textContent=tr("terr");return}m.textContent="";const b=n;let c=2;while(BASE.some(x=>x.n==n)||people[n])n=b+"_"+c++;const o={n,name,r:g("prole"),a:g("parea"),t:fmtT(T.arr),d:g("pduty"),k:g("pjobs").split("\n").map(x=>x.trim()).filter(Boolean).slice(0,40)};people[n]=o;put(n);["pname","prole","parea","pduty","pjobs"].forEach(i=>$("#"+i).value="");for(let i=0;i<3;i++){$("#p_s"+i).value="";$("#p_e"+i).value=""}render()}
+function vCp(){return `<h2>${tr("cp")}</h2><div class="card"><label>${tr("npw")}</label><input type="password" id="npw" class="inp"><label>${tr("npw2")}</label><input type="password" id="npw2" class="inp"><button class="btn" id="cpb">${tr("cp")}</button><p class="err" id="cpm"></p><p class="mut">${tr("cpnote")}</p></div>`}
+async function changePw(){const a=$("#npw").value,b=$("#npw2").value,m=$("#cpm");if(a.length<4){m.textContent=tr("short");return}if(a!==b){m.textContent=tr("nomatch");return}const o={h:await hash(a),epoch:Date.now()};cfg=o;if(db)db.collection("cfg").doc("admin").set(o).catch(()=>{});else lss("cfg",JSON.stringify(o));admin=false;login=true;notice=tr("changed");render()}
+function vLogin(){return `<div class="card"><h3>${tr("adminopt")}</h3>${notice?`<p><b>${notice}</b></p>`:""}<input type="password" id="pw" class="inp" placeholder="${tr("pw")}"><button class="btn" id="go">${tr("login")}</button> <button class="btn" id="cx" style="background:#777">${tr("cancel")}</button><p class="err" id="er"></p></div>`}
+function render(){const keep={};document.querySelectorAll("#m input,#m select,#m textarea").forEach(e=>{if(e.id)keep[e.id]=e.value});
+ document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;$("#ttl").textContent=tr("app");$("#th").textContent=theme=="dark"?tr("lt"):tr("dk");
+ $("#lg").innerHTML=[["en","English"],["hi","हिन्दी"],["te","తెలుగు"]].map(l=>`<button class="hb ${lang==l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("");
+ $("#me").innerHTML=`<option value="">${tr("choose")}</option>`+S.map(s=>`<option value="${s.n}">${pick(s.nm)} – ${pick(s.r)}</option>`).join("")+`<option value="admin">${tr("adminopt")}</option>`;$("#me").value=admin||login?"admin":user;
+ if((tab=="extra"||tab=="cp"||tab=="pp")&&!admin)tab="tasks";if(tab!="pp")ed="";const tabs=[["tasks"],["att"]].concat(admin?[["extra"],["pp"],["cp"]]:[]);
+ $("#nv").innerHTML=tabs.map(([k])=>`<button class="hb ${tab==k?"on":""}" data-n="${k}">${tr(k)}</button>`).join("")+`<div class="sb"><button class="hb" data-th="1">${$("#th").textContent}</button><div class="sbl">${$("#lg").innerHTML}</div></div>`;
+ let h=(admin?`<div class="adm">${tr("adm")}</div>`:"")+(!db?`<p class="mut">${tr("sh")}</p>`:"");
+ h+=login&&!admin?vLogin():tab=="tasks"?vTasks():tab=="att"?vAtt():tab=="cp"?vCp():tab=="pp"?vPeople():vExtra();$("#m").innerHTML=h;
+ if(!skipKeep)for(const id in keep){const e=document.getElementById(id);if(e&&id!="pw")e.value=keep[id]}skipKeep=false;
+ const go=$("#go");if(go){$("#cx").onclick=()=>{login=false;render()};go.onclick=async()=>{const v=$("#pw").value,ok=cfg.h?(await hash(v))===cfg.h:v===DEFAULT_PW;if(ok){admin=true;login=false;myEp=cfg.epoch;notice="";render()}else $("#er").textContent=tr("bad")}}
+ const xa=$("#xa");if(xa)xa.onclick=addExtra;const cpb=$("#cpb");if(cpb)cpb.onclick=changePw;const pa=$("#pa");if(pa)pa.onclick=addPerson;const esv=$("#esv");if(esv)esv.onclick=saveEdit;const ecx=$("#ecx");if(ecx)ecx.onclick=()=>{ed="";skipKeep=true;render()}}
+function addExtra(){const t=$("#xt").value.trim();if(!t)return;const id="e"+Date.now().toString(36),o={id,date:$("#xd").value||TODAY,name:$("#xp").value,text:t};ex[id]=o;if(db)db.collection("extra").doc(id).set(o).catch(()=>{});else lss("ex",JSON.stringify(ex));$("#xt").value="";render()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;if(!D.rp&&!D.rf)rmc="";
+ if(D.n){tab=D.n;login=false;render()}
  else if(D.th){theme=theme=="dark"?"light":"dark";lss("theme",theme);render()}
- else if(D.eye){pwShow=!pwShow;const p=$("#lp");if(p){p.type=pwShow?"text":"password";b.textContent=pwShow?tr("hide"):tr("show")}}
- else if(D.out)doLogout();
- else if(D.n){tab=D.n;render();scrollTo(0,0)}
- else if(D.t){const[k,i]=D.t.split("|");toggleDone(k,i)}
- else if(D.cin)checkIn();
- else if(D.s){const[k,v]=D.s.split("|");setAtt(k,v)}
+ else if(D.l){lang=D.l;lss("lang",lang);render()}
+ else if(D.t){const[n,i]=D.t.split("|");setDn(n,TODAY,i,!dn[TODAY+"|"+n+"|"+i])}
+ else if(D.s){const[n,k]=D.s.split("|");setSt(n,sel,st(n,sel)==k?"":k)}
  else if(D.d){sel=D.d;render()}
- else if(D.mo)shiftMonth(+D.mo);
- else if(D.dd!=null)shiftDay(+D.dd);
- else if(D.rx){const id=D.rx,was=ex[id];delete ex[id];render();act(()=>B.delExtra(id),()=>{ex[id]=was})}
- else if(D.ed){ed=D.ed;draft=null;render();scrollTo(0,0)}
- else if(D.rp){if(rmc!=D.rp){rmc=D.rp;render();return}rmc="";removeStaff(D.rp)}
- else if(D.rf){if(rmc!="f"+D.rf){rmc="f"+D.rf;render();return}rmc="";deleteForever(D.rf)}
- else if(D.ra){if(rmc!="a"+D.ra){rmc="a"+D.ra;render();return}rmc="";removeAdmin(D.ra)}
- else if(D.rs)restoreStaff(D.rs);
- else if(D.wd){const d=drOf(b);if(!d)return;const[i,j]=D.wd.split("|").map(Number),a=d.tasks[i].days,x=a.indexOf(j);if(x>=0)a.splice(x,1);else a.push(j);render()}
- else if(D.rt){const d=drOf(b);if(!d)return;d.tasks.splice(+D.rt,1);if(!d.tasks.length)d.tasks.push({id:"n"+uid(),text:"",days:[]});render()}
- else if(D.at){const d=drOf(b);if(!d)return;const dr=b.closest("[data-dr]").dataset.dr;d.tasks.push({id:"n"+uid(),text:"",days:[]});render();const ins=document.querySelectorAll(`[data-dr="${dr}"] .trow .inp`);ins.length&&ins[ins.length-1].focus()}
- else if(D.sl)saveLogin();
- else if(D.ol){const k=draft&&draft.key;if(!k)return;if(rmc!="o"+k){rmc="o"+k;render();return}rmc="";loginOff(k)}
- else if(D.off!=null){const d=drOf(b);if(!d)return;const j=+D.off,x=d.off.indexOf(j);if(x>=0)d.off.splice(x,1);else d.off.push(j);render()}
- else if(D.snd){lss("kelp_sound",lsg("kelp_sound")==="0"?"1":"0");render()}
- else if(D.testpop){const s=S()[0];if(s)arrive([{staff_key:s.key,status:"P",at:new Date().toISOString(),day:TD}])}
- else if(b.id=="xa")addExtra();else if(b.id=="esv")saveEdit();else if(b.id=="ecx"){ed="";draft=null;render()}
- else if(b.id=="pa")addPerson();else if(b.id=="cpb")changePw();else if(b.id=="aa")addAdmin()});
-document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.f){const d=drOf(t);if(d)setPath(d,t.dataset.f,t.value)}});
+ else if(D.mo){let m=cm.m+ +D.mo,y=cm.y;if(m<0){m=11;y--}if(m>11){m=0;y++}cm={y,m};render()}
+ else if(D.rp){const n=D.rp;if(rmc!=n){rmc=n;render();return}rmc="";people[n]=Object.assign({},people[n]||{},{n,del:1});if(user==n){user="";lss("user","")}if(tg==n)tg="all";if(ed==n)ed="";put(n);render()}
+ else if(D.rf){const n=D.rf;if(rmc!="f"+n){rmc="f"+n;render();return}rmc="";people[n]={n,del:1,gone:1};put(n);render()}
+ else if(D.ed){ed=D.ed;skipKeep=true;render();scrollTo(0,0)}
+ else if(D.rs){const n=D.rs,p=people[n];if(p){people[n]=Object.assign({},p,{del:0});put(n)}render()}
+ else if(D.rx){delete ex[D.rx];if(db)db.collection("extra").doc(D.rx).delete().catch(()=>{});else lss("ex",JSON.stringify(ex));render()}});
+$("#th").onclick=()=>{theme=theme=="dark"?"light":"dark";lss("theme",theme);render()};
 document.addEventListener("change",e=>{const t=e.target;
- if(t.dataset&&t.dataset.f){const d=drOf(t);if(d)setPath(d,t.dataset.f,t.value)}
+ if(t.id=="me"){const v=t.value;if(v=="admin"){if(!admin)login=true}else{admin=false;login=false;user=v;lss("user",user);tab="tasks"}render()}
  else if(t.id=="tg"){tg=t.value;render()}
- else if(t.id=="e_who"){ed=t.value;draft=null;render()}});
-document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="xt")addExtra()});
-
-/* new day / phone wakes up: refresh */
-function tick(){const t=today();if(t!==TD){if(tday==TD)tday=t;if(sel==TD)sel=t;const n=new Date();cm={y:n.getFullYear(),m:n.getMonth()};TD=t;if(me)loadAll().then(render).catch(()=>{});else render()}}
-setInterval(tick,30000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"){tick();onRemote("all")}});
-addEventListener("offline",()=>toast(tr("offline"),true));addEventListener("online",()=>onRemote("all"));
-
-/* ---------- start ---------- */
-(async()=>{render();
- try{if(B.init)await B.init();me=await B.restore();if(me)await loadAll()}catch(e){me=null;loginErr=e&&e.message=="lib"?tr("offline"):""}
- B.onChange&&B.onChange(onRemote);booting=false;render()})();
+ else if(t.id=="e_who"){ed=t.value;skipKeep=true;render()}});
+try{att=JSON.parse(lsg("att")||"{}");dn=JSON.parse(lsg("dn")||"{}");ex=JSON.parse(lsg("ex")||"{}");cfg=JSON.parse(lsg("cfg")||'{"h":null,"epoch":0}');people=JSON.parse(lsg("ppl")||"{}");rebuildS()}catch(e){}
+render();
+function makeDb(){
+ if(typeof SB_URL=="undefined"||typeof SB_KEY=="undefined"||SB_URL.indexOf("PASTE")>=0||SB_KEY.indexOf("PASTE")>=0)return null;
+ const H={apikey:SB_KEY,"Content-Type":"application/json"};
+ if(!SB_KEY.startsWith("sb_"))H.Authorization="Bearer "+SB_KEY;
+ const base=SB_URL.replace(/\/+$/,"")+"/rest/v1/kv";let pending=0;const ticks=[];
+ const refresh=()=>ticks.forEach(t=>t());
+ const guard=async p=>{pending++;try{const r=await p;if(!r.ok)throw new Error("HTTP "+r.status);return r}finally{pending--;refresh()}};
+ return{collection:c=>({
+  doc:id=>({
+   set:d=>guard(fetch(base+"?on_conflict=coll,id",{method:"POST",headers:Object.assign({Prefer:"resolution=merge-duplicates,return=minimal"},H),body:JSON.stringify({coll:c,id:id,data:d})})),
+   delete:()=>guard(fetch(base+"?coll=eq."+encodeURIComponent(c)+"&id=eq."+encodeURIComponent(id),{method:"DELETE",headers:H}))
+  }),
+  onSnapshot:(cb,err)=>{let last=null;const tick=async()=>{if(pending>0)return;try{const r=await fetch(base+"?coll=eq."+encodeURIComponent(c)+"&select=id,data",{headers:H});if(!r.ok)throw new Error("HTTP "+r.status);const rows=await r.json(),h=JSON.stringify(rows);if(pending>0||h===last)return;last=h;cb({docs:rows.map(x=>({id:x.id,data:()=>x.data}))})}catch(e){if(err)err(e)}};ticks.push(tick);tick();setInterval(tick,4000)}
+ })}}
+(async()=>{try{db=makeDb();if(!db)return;att={};dn={};ex={};people={};rebuildS();
+ db.collection("att").onSnapshot(q=>{att={};q.docs.forEach(d=>{const x=d.data();if(x.status)att[x.date+"|"+x.name]=x.status});render()},()=>{});
+ db.collection("done").onSnapshot(q=>{dn={};q.docs.forEach(d=>{const x=d.data();if(x.v)dn[x.date+"|"+x.name+"|"+x.i]=1});render()},()=>{});
+ db.collection("people").onSnapshot(q=>{people={};q.docs.forEach(d=>{const x=d.data();if(x.n)people[x.n]=x});rebuildS();render()},()=>{});
+ db.collection("cfg").onSnapshot(q=>{q.docs.forEach(d=>{if(d.id=="admin"){const x=d.data();cfg={h:x.h||null,epoch:x.epoch||0}}});if(admin&&cfg.epoch!==myEp){admin=false;login=false;notice=tr("changed")}render()},()=>{});
+ db.collection("extra").onSnapshot(q=>{ex={};q.docs.forEach(d=>{const x=d.data();if(x.text)ex[d.id]={...x,id:d.id}});render()},()=>{});render()}catch(e){db=null}})();
 </script></body></html>
